@@ -12,6 +12,7 @@ import FinderPage from "./pages/FinderPage";
 import GrowthPage from "./pages/GrowthPage";
 import HistoryPage from "./pages/HistoryPage";
 import LandingPage from "./pages/LandingPage";
+import LegalPage from "./pages/LegalPage";
 import OnboardingPage from "./pages/OnboardingPage";
 import PipelinePage from "./pages/PipelinePage";
 import PublicAuditPage from "./pages/PublicAuditPage";
@@ -26,6 +27,7 @@ const TITLES = {
   settings: "War-Room Settings",
   onboarding: "War-Room Setup",
 };
+const LEGAL_ROUTES = new Set(["terms", "privacy", "refund"]);
 
 export default function App() {
   const publicAuditMatch = window.location.pathname.match(/^\/audit\/([^/]+)\/?$/);
@@ -85,6 +87,14 @@ export default function App() {
   const navigate = useCallback(
     (nextRoute, push = true) => {
       const clean = String(nextRoute || "").replace(/^\/+/, "");
+      if (LEGAL_ROUTES.has(clean)) {
+        if (push && window.location.pathname !== `/${clean}`) {
+          window.history.pushState(null, "", `/${clean}`);
+        }
+        setRoute(clean);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       if (!account) {
         const authTarget = clean === "register" ? "register" : clean === "login" ? "login" : "landing";
         const urlPath = authTarget === "landing" ? "/" : `/${authTarget}`;
@@ -117,14 +127,19 @@ export default function App() {
         const path = window.location.pathname.replace(/^\/+/, "");
         if (acct) {
           await refreshWorkspaceData("30d");
-          const target = path === "landing" ? "landing" : TITLES[path] ? path : "dashboard";
+          const target = LEGAL_ROUTES.has(path) ? path : path === "landing" ? "landing" : TITLES[path] ? path : "dashboard";
           if (window.location.pathname !== `/${target}`) {
             window.history.replaceState(null, "", `/${target}`);
           }
           setRoute(target);
         } else {
-          const authTarget =
-            path === "register" ? "register" : path === "login" ? "login" : "landing";
+          const authTarget = LEGAL_ROUTES.has(path)
+            ? path
+            : path === "register"
+              ? "register"
+              : path === "login"
+                ? "login"
+                : "landing";
           const urlPath = authTarget === "landing" ? "/" : `/${authTarget}`;
           if (window.location.pathname !== urlPath) {
             window.history.replaceState(null, "", urlPath);
@@ -378,6 +393,23 @@ export default function App() {
     return <LogoLoader variant="splash" />;
   }
 
+  if (LEGAL_ROUTES.has(route)) {
+    return (
+      <>
+        <LegalPage
+          doc={route}
+          account={account}
+          theme={theme}
+          onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+          onSelectDoc={(doc) => navigate(doc)}
+          onBackHome={() => navigate("landing")}
+          onOpenDashboard={() => navigate("dashboard")}
+        />
+        <ToastStack toasts={toasts} />
+      </>
+    );
+  }
+
   if (!account) {
     if (route === "landing") {
       return (
@@ -386,6 +418,8 @@ export default function App() {
             theme={theme}
             onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
             onNavigateAuth={(m) => navigate(m)}
+            onNavigateLegal={(doc) => navigate(doc)}
+            onNavigateWorkspace={(r) => navigate(r)}
             onStartDemoSearch={(promptText) => {
               if (promptText) setPendingDemoPrompt(promptText);
               navigate("register");
@@ -420,6 +454,8 @@ export default function App() {
           onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
           onNavigateAuth={(m) => navigate(m)}
           onOpenDashboard={() => navigate("dashboard")}
+          onNavigateLegal={(doc) => navigate(doc)}
+          onNavigateWorkspace={(r) => navigate(r)}
           onStartDemoSearch={(promptText) => {
             if (account) {
               if (promptText) setActiveJob({ prompt: promptText, leads: [], stats: {} });

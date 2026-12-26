@@ -102,6 +102,8 @@ export default function LandingPage({
   onToggleTheme,
   onNavigateAuth,
   onOpenDashboard,
+  onNavigateLegal,
+  onNavigateWorkspace,
   onStartDemoSearch,
 }) {
   const [demoPrompt, setDemoPrompt] = useState("dental clinics in Mumbai");
@@ -662,31 +664,190 @@ export default function LandingPage({
         </div>
       </section>
 
-      {/* Minimal SaaS Footer */}
-      <footer className="border-t border-slate-200/80 bg-slate-50 px-4 py-10 dark:border-zinc-800 dark:bg-[#05070e]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-          <BrandLogo size="small" />
-          <p className="text-xs text-slate-500 dark:text-zinc-400">
-            Sales War-Room · AI Client Discovery, Branded Prospect Audits &amp; Agency Growth Campaigns
-          </p>
-          <div className="flex items-center gap-3">
-            {account ? (
-              <button
-                type="button"
-                onClick={onOpenDashboard}
-                className="rounded-lg bg-slate-950 px-4 py-2 text-xs font-extrabold text-white dark:bg-white dark:text-slate-950"
-              >
-                Open War-Room →
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => onNavigateAuth("register")}
-                className="rounded-lg bg-slate-950 px-4 py-2 text-xs font-extrabold text-white dark:bg-white dark:text-slate-950"
-              >
-                Start Free →
-              </button>
-            )}
+      {/* Full SaaS Footer */}
+      <footer className="border-t border-slate-200/80 bg-slate-50 dark:border-zinc-800 dark:bg-[#05070e]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+            {/* Brand & CTA */}
+            <div className="lg:col-span-5">
+              <BrandLogo size="small" />
+              <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
+                AI client-acquisition War-Room for agencies, web studios, and freelancers. Discover local businesses,
+                audit live websites for conversion leaks, send branded 1-page reports, and close deals faster.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                {account ? (
+                  <button
+                    type="button"
+                    onClick={onOpenDashboard}
+                    className="sales-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm"
+                  >
+                    Open War-Room
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onNavigateAuth("register")}
+                    className="sales-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm"
+                  >
+                    Start Free
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                )}
+                <a
+                  href="#pricing"
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+                >
+                  View Plans
+                </a>
+              </div>
+            </div>
+
+            {/* Product */}
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                Product
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
+                <li>
+                  <a href="#workflow" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
+                    How It Works
+                  </a>
+                </li>
+                <li>
+                  <a href="#features" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
+                    Capabilities
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
+                    Pricing &amp; Ads Packs
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
+                    FAQ
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Workspace */}
+            <div className="lg:col-span-2">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                Workspace
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => (account ? onNavigateWorkspace?.("finder") : onNavigateAuth("register"))}
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    Lead Radar
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => (account ? onNavigateWorkspace?.("pipeline") : onNavigateAuth("register"))}
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    Deal Pipeline
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => (account ? onNavigateWorkspace?.("growth") : onNavigateAuth("register"))}
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    Growth &amp; Ads Studio
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => (account ? onOpenDashboard?.() : onNavigateAuth("login"))}
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    {account ? "Dashboard" : "Sign In"}
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* Legal & Support */}
+            <div className="lg:col-span-3">
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                Legal &amp; Support
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
+                <li>
+                  <a
+                    href="/terms"
+                    onClick={(e) => {
+                      if (onNavigateLegal) {
+                        e.preventDefault();
+                        onNavigateLegal("terms");
+                      }
+                    }}
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      if (onNavigateLegal) {
+                        e.preventDefault();
+                        onNavigateLegal("privacy");
+                      }
+                    }}
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/refund"
+                    onClick={(e) => {
+                      if (onNavigateLegal) {
+                        e.preventDefault();
+                        onNavigateLegal("refund");
+                      }
+                    }}
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    Refund &amp; Cancellation
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:support@salessaathi.com"
+                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                  >
+                    support@salessaathi.com
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row dark:border-zinc-800 dark:text-zinc-400">
+            <p>© {new Date().getFullYear()} Sales Saathi · Sales War-Room. All rights reserved.</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                Live Website Audits &amp; Pipeline
+              </span>
+              <span className="hidden text-slate-300 sm:inline dark:text-zinc-700">|</span>
+              <span>Built for Agencies &amp; Freelancers</span>
+            </div>
           </div>
         </div>
       </footer>
