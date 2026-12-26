@@ -1,0 +1,69 @@
+# One file per niche. A new niche = a copy of this file with different words and weights.
+niche: clinics
+audience: "web and marketing agencies selling to clinics"
+service_pitched: "online booking on a mobile-friendly website"
+
+# reason      = what the agency reads in the weekly list
+# observation = how the opener words it to the business owner (must be true and polite)
+# weight      = how strongly it says "needs help now"; used for ranking
+signals:
+  no_website:
+    weight: 5
+    reason: "No website of its own (only a social or directory page, or none listed)"
+    observation: "I could not find a website of your own, only a social or directory page"
+  not_https:
+    weight: 3
+    reason: "Website is not served over valid HTTPS (browsers mark it as Not secure)"
+    observation: "browsers mark your website as Not secure"
+  no_mobile_viewport:
+    weight: 3
+    reason: "Website is not mobile-friendly (no mobile viewport setting)"
+    observation: "your website does not seem to be set up for phones"
+  no_action:
+    weight: 4
+    reason: "No {feature} found on the homepage"
+    observation: "I could not find {feature} on your homepage"
+  no_contact_form:
+    weight: 1
+    reason: "No enquiry or contact form on the homepage"
+    observation: "there is no enquiry form on your homepage"
+  outdated_footer:
+    weight: 2
+    reason: "Website footer still shows an old year ({year})"
+    observation: "your website footer still shows {year}"
+  slow_load:
+    weight: 2
+    reason: "Homepage is slow to load ({seconds:.1f}s)"
+    observation: "your homepage took about {seconds:.0f} seconds to load"
+
+# Words that count as "online booking" when found in links, buttons or text.
+action_label: "online booking"
+business_type: "clinics"
+action_keywords:
+  - book
+  - appointment
+  - schedule
+  - consult online
+  - calendly
+  - practo
+  - docplexus
+  - lybrate
+
+# Hosts that mean "no real website", just a social, directory or link-in-bio page.
+social_hosts:
+  - facebook.com
+  - instagram.com
+  - linktr.ee
+  - wa.me
+  - whatsapp.com
+  - justdial.com
+  - sulekha.com
+  - twitter.com
+  - x.com
+
+thresholds:
+  slow_load_seconds: 4.0
+  outdated_if_older_than_years: 2
+
+# A business needs at least this much total weight to appear in the weekly list.
+min_score: 3

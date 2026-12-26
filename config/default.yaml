@@ -1,0 +1,91 @@
+# Generic website-gap signals that apply to any kind of local business.
+# The prompt planner fills in: business_type, service_pitched, action_label, action_keywords.
+# {action} is replaced by action_label, e.g. "online booking" or "online ordering".
+niche: local businesses
+business_type: businesses
+service_pitched: "a better website"
+action_label: "online booking or enquiry"
+
+# Words that count as an "action" (booking, ordering, enquiring) when found in links, buttons or text.
+action_keywords:
+  - book
+  - appointment
+  - schedule
+  - enquire
+  - inquire
+  - enquiry
+  - inquiry
+  - get a quote
+  - request a quote
+  - order online
+  - reserve
+  - reservation
+  - add to cart
+  - demo
+  - enroll
+  - register
+  - apply now
+
+signals:
+  no_website:
+    weight: 5
+    reason: "No website of its own (only a social or directory page, or none found)"
+    observation: "I could not find a website of your own, only a social or directory page"
+  not_https:
+    weight: 3
+    reason: "Website is not served over valid HTTPS (browsers mark it as Not secure)"
+    observation: "browsers mark your website as Not secure"
+  no_mobile_viewport:
+    weight: 3
+    reason: "Website is not mobile-friendly (no mobile viewport setting)"
+    observation: "your website does not seem to be set up for phones"
+  no_action:
+    weight: 4
+    reason: "No {action} option on the homepage"
+    observation: "there is no {action} option on your homepage"
+  no_contact_form:
+    weight: 1
+    reason: "No enquiry or contact form on the homepage"
+    observation: "there is no enquiry form on your homepage"
+  outdated_footer:
+    weight: 2
+    reason: "Website footer still shows an old year ({year})"
+    observation: "your website footer still shows {year}"
+  slow_load:
+    weight: 2
+    reason: "Homepage is slow to load ({seconds:.1f}s)"
+    observation: "your homepage took about {seconds:.0f} seconds to load"
+
+# Hosts that mean "no real website": social, directory, marketplace and listing pages.
+social_hosts:
+  - facebook.com
+  - instagram.com
+  - linktr.ee
+  - wa.me
+  - whatsapp.com
+  - twitter.com
+  - x.com
+  - linkedin.com
+  - youtube.com
+  - justdial.com
+  - sulekha.com
+  - practo.com
+  - indiamart.com
+  - tradeindia.com
+  - zomato.com
+  - swiggy.com
+  - tripadvisor.com
+  - yelp.com
+  - google.com
+  - maps.google.com
+  - wikipedia.org
+  - magicbricks.com
+  - 99acres.com
+  - housing.com
+
+thresholds:
+  slow_load_seconds: 4.0
+  outdated_if_older_than_years: 2
+
+# A business needs at least this much total weight to appear in the weekly list.
+min_score: 3

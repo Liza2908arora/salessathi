@@ -1,0 +1,643 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#f6f7fb] text-slate-900 antialiased dark:bg-[#070a12] dark:text-zinc-100;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+.sales-cta {
+  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
+  background-size: 140% 140%;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background-position 0.3s ease;
+}
+
+.sales-cta:hover:not(:disabled) {
+  background-position: 100% 0%;
+  box-shadow: 0 12px 28px -8px rgba(124, 58, 237, 0.55);
+}
+
+.sales-cta:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.hot-cta {
+  background-image: linear-gradient(135deg, #f97316 0%, #ef4444 55%, #ec4899 100%);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.hot-cta:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: 0 12px 26px -8px rgba(249, 115, 22, 0.55);
+}
+
+.sales-surface {
+  background-image: radial-gradient(950px 420px at 82% -110px, rgba(99, 102, 241, 0.10), transparent 65%),
+    radial-gradient(760px 360px at 8% -90px, rgba(236, 72, 153, 0.06), transparent 60%);
+}
+
+.dark .sales-surface {
+  background-image: radial-gradient(950px 420px at 82% -110px, rgba(99, 102, 241, 0.18), transparent 65%),
+    radial-gradient(760px 360px at 8% -90px, rgba(236, 72, 153, 0.10), transparent 60%);
+}
+
+.agency-hero-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.kpi-card:hover::before {
+  opacity: 1;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes barGrowY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes barGrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes stepEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes stepDotEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stepRingPulse {
+  0%,
+  100% {
+    box-shadow: 0 8px 22px -8px rgba(79, 70, 229, 0.9), 0 0 0 0 rgba(99, 102, 241, 0.18);
+  }
+  50% {
+    box-shadow: 0 8px 22px -8px rgba(79, 70, 229, 0.9), 0 0 0 7px rgba(99, 102, 241, 0.08);
+  }
+}
+
+@keyframes stepLineFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes verticalStepLineFill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes stepLabelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pipFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pipWave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  35%,
+  68% {
+    transform: rotate(-23deg);
+  }
+  52% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes pipSway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes pipThink {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes pipPoint {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -2px);
+  }
+}
+
+@keyframes pipBlink {
+  0%,
+  43%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  45%,
+  46% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes pipScan {
+  0%,
+  100% {
+    transform: translateX(-5px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(5px);
+    opacity: 1;
+  }
+}
+
+@keyframes pipTear {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes pipTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes pipHop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-8px);
+  }
+  65% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-step-enter {
+  animation: stepEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-step-dot {
+  animation: stepDotEnter 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-step-dot-delayed {
+  animation: stepDotEnter 0.48s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-step-active {
+  animation: stepRingPulse 2.2s ease-in-out infinite;
+}
+
+.animate-step-line {
+  transform-origin: left;
+  animation: stepLineFill 0.55s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-vertical-step-line {
+  transform-origin: top;
+  animation: verticalStepLineFill 0.55s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-step-label {
+  animation: stepLabelEnter 0.32s 0.12s ease-out both;
+}
+
+.pip svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pip-float {
+  animation: pipFloat 3.6s ease-in-out infinite;
+}
+
+.pip-wave-arm {
+  transform-box: view-box;
+  transform-origin: 190px 183px;
+  animation: pipWave 1.1s ease-in-out infinite;
+}
+
+.pip-left-arm.pip-wave-arm {
+  transform-origin: 88px 183px;
+}
+
+.pip-thinking .pip-right-arm {
+  transform-box: view-box;
+  transform-origin: 190px 183px;
+  animation: pipThink 1.8s ease-in-out infinite;
+}
+
+.pip-guide .pip-right-arm {
+  animation: pipPoint 1.5s ease-in-out infinite;
+}
+
+.pip-leaf-vein {
+  transform-box: view-box;
+  transform-origin: 140px 40px;
+  animation: pipSway 3s ease-in-out infinite;
+}
+
+.pip-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pipBlink 4.8s 1s ease-in-out infinite;
+}
+
+.pip-blink-right {
+  animation-delay: 1.04s;
+}
+
+.pip-question {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pipFloat 2.4s ease-in-out infinite;
+}
+
+.pip-scan-line {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pipScan 1.2s ease-in-out infinite;
+}
+
+.pip-tear {
+  animation: pipTear 1.8s ease-in-out infinite;
+}
+
+.pip-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pipTwinkle 2.4s ease-in-out infinite;
+}
+
+.pip-twinkle-delay {
+  animation-delay: 0.8s;
+}
+
+.pip-celebrate .pip-float {
+  animation: pipHop 0.9s ease-in-out infinite;
+}
+
+.pip-confetti circle,
+.pip-confetti path {
+  animation: pipTwinkle 1.6s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: floatSoft 4.5s ease-in-out infinite;
+}
+
+.animate-toast {
+  animation: toastSlideIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-y {
+  transform-origin: bottom;
+  animation: barGrowY 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-bar-x {
+  transform-origin: left;
+  animation: barGrowX 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes logoSonar {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes logoClickBurst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes logoOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logoEqWave {
+  0%,
+  100% {
+    height: 4px;
+    opacity: 0.45;
+  }
+  50% {
+    height: 15px;
+    opacity: 1;
+  }
+}
+
+@keyframes logoAntennae {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.logo-sonar-ring {
+  animation: logoSonar 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.logo-sonar-ring-delay {
+  animation-delay: 1.1s;
+}
+
+.logo-click-burst {
+  animation: logoClickBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.logo-orbit {
+  animation: logoOrbit 3.4s linear infinite;
+}
+
+.logo-arc-spin {
+  transform-box: fill-box;
+  animation: logoOrbit 1.4s linear infinite;
+}
+
+.logo-eq-bar {
+  animation: logoEqWave 1s ease-in-out infinite;
+}
+
+.logo-antennae {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: logoAntennae 1.8s ease-in-out infinite;
+}
+
+.group:hover .logo-antennae-hover {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: logoAntennae 0.7s ease-in-out infinite;
+}
+
+@keyframes waveArcFill {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes waveTrainGlide {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: -520;
+  }
+}
+
+@keyframes waveTrainBodyGlide {
+  from {
+    stroke-dashoffset: 25;
+  }
+  to {
+    stroke-dashoffset: -523;
+  }
+}
+
+@keyframes waveTrainHeadGlide {
+  from {
+    stroke-dashoffset: 9;
+  }
+  to {
+    stroke-dashoffset: -539;
+  }
+}
+
+.wave-arc-fill {
+  animation: waveArcFill 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.wave-arc-train {
+  animation: waveTrainGlide 8.5s linear infinite;
+}
+
+.wave-arc-train-body {
+  animation: waveTrainBodyGlide 8.5s linear infinite;
+}
+
+.wave-arc-train-head {
+  animation: waveTrainHeadGlide 8.5s linear infinite;
+}
+
+.progress-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-toast,
+  .animate-bar-y,
+  .animate-bar-x,
+  .progress-shimmer,
+  .animate-step-enter,
+  .animate-step-dot,
+  .animate-step-dot-delayed,
+  .animate-step-active,
+  .animate-step-line,
+  .animate-vertical-step-line,
+  .animate-step-label,
+  .pip-float,
+  .pip-wave-arm,
+  .pip-thinking .pip-right-arm,
+  .pip-guide .pip-right-arm,
+  .pip-leaf-vein,
+  .pip-blink,
+  .pip-question,
+  .pip-scan-line,
+  .pip-tear,
+  .pip-twinkle,
+  .pip-confetti circle,
+  .pip-confetti path,
+  .animate-float,
+  .logo-sonar-ring,
+  .logo-click-burst,
+  .logo-orbit,
+  .logo-arc-spin,
+  .logo-eq-bar,
+  .logo-antennae,
+  .wave-arc-fill,
+  .wave-arc-train,
+  .wave-arc-train-body,
+  .wave-arc-train-head {
+    animation: none !important;
+  }
+}

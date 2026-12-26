@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Saathi — Find your next client</title>
+<style>
+:root{
+  --bg:#f8fafc;
+  --bg-accent:radial-gradient(900px 420px at 50% -80px, rgba(79,70,229,.09), transparent 70%);
+  --sidebar:#ffffff;
+  --card:#ffffff;
+  --surface:#f1f5f9;
+  --surface-hover:#e2e8f0;
+  --tx:#0f172a;
+  --tx2:#334155;
+  --mut:#64748b;
+  --ac:#4f46e5;
+  --ac-hover:#4338ca;
+  --ac-soft:#eef2ff;
+  --ac-bd:#c7d2fe;
+  --acx:#ffffff;
+  --bd:#e2e8f0;
+  --bd-strong:#cbd5e1;
+  --warn:#b45309;
+  --warn-bg:#fffbeb;
+  --warn-bd:#fde68a;
+  --err:#dc2626;
+  --err-bg:#fef2f2;
+  --err-bd:#fecaca;
+  --ok:#059669;
+  --ok-bg:#ecfdf5;
+  --ok-bd:#a7f3d0;
+  --sky:#0284c7;
+  --sky-bg:#f0f9ff;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.04);
+  --shadow:0 1px 3px rgba(15,23,42,.05), 0 8px 24px -4px rgba(15,23,42,.06);
+  --shadow-lg:0 12px 32px -8px rgba(15,23,42,.12), 0 2px 6px rgba(15,23,42,.04);
+}
+[data-theme="dark"]{
+  --bg:#09090b;
+  --bg-accent:radial-gradient(900px 420px at 50% -80px, rgba(99,102,241,.14), transparent 70%);
+  --sidebar:#111114;
+  --card:#141418;
+  --surface:#1c1c22;
+  --surface-hover:#27272f;
+  --tx:#fafafa;
+  --tx2:#d4d4d8;
+  --mut:#a1a1aa;
+  --ac:#6366f1;
+  --ac-hover:#818cf8;
+  --ac-soft:rgba(99,102,241,.14);
+  --ac-bd:rgba(99,102,241,.35);
+  --acx:#ffffff;
+  --bd:#27272a;
+  --bd-strong:#3f3f46;
+  --warn:#fbbf24;
+  --warn-bg:rgba(245,158,11,.12);
+  --warn-bd:rgba(245,158,11,.28);
+  --err:#f87171;
+  --err-bg:rgba(239,68,68,.12);
+  --err-bd:rgba(239,68,68,.28);
+  --ok:#34d399;
+  --ok-bg:rgba(16,185,129,.12);
+  --ok-bd:rgba(16,185,129,.28);
+  --sky:#38bdf8;
+  --sky-bg:rgba(56,189,248,.12);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 2px 8px rgba(0,0,0,.35), 0 12px 28px rgba(0,0,0,.3);
+  --shadow-lg:0 16px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:var(--bg-accent);
+  background-attachment:fixed;
+  color:var(--tx);
+  font:14.5px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.hidden{display:none!important}
+a{color:var(--ac);text-decoration:none}
+a:hover{text-decoration:underline}
+svg.ico{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.ico-sm{width:14px;height:14px}
+svg.ico-lg{width:20px;height:20px}
+
+/* ===== Auth Screen ===== */
+.auth-wrap{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:20px 24px 28px;
+}
+.auth-topbar{
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:1080px;width:100%;margin:0 auto;
+}
+.brand-mark{
+  display:inline-flex;align-items:center;gap:10px;
+  font-weight:750;font-size:18px;letter-spacing:-.025em;color:var(--tx);
+}
+.brand-logo{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg, var(--ac), #7c3aed);
+  color:#fff;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(79,70,229,.28);
+}
+.auth-main{
+  max-width:980px;width:100%;margin:28px auto;
+  display:grid;grid-template-columns:1fr 440px;gap:48px;align-items:center;
+}
+@media(max-width:880px){.auth-main{grid-template-columns:1fr;gap:28px;max-width:460px}}
+
+.auth-hero .eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--ac-soft);color:var(--ac);border:1px solid var(--ac-bd);
+}
+.auth-hero h1{
+  font-size:36px;line-height:1.14;letter-spacing:-.035em;margin:16px 0 12px;font-weight:800;
+}
+.auth-hero p{color:var(--mut);font-size:15.5px;margin:0 0 24px;max-width:440px}
+.feature-list{display:grid;gap:14px;padding:0;margin:0;list-style:none}
+.feature-list li{display:flex;gap:12px;align-items:flex-start}
+.feature-ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:var(--card);border:1px solid var(--bd);color:var(--ac);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);
+}
+.feature-list strong{display:block;font-size:14px;font-weight:650;margin-bottom:1px}
+.feature-list span{color:var(--mut);font-size:13.5px}
+
+.auth-card{
+  background:var(--card);border:1px solid var(--bd);border-radius:20px;
+  padding:28px;box-shadow:var(--shadow-lg);
+}
+.auth-card h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.auth-card .sub-txt{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+.step-dots{display:flex;align-items:center;gap:6px;margin-bottom:16px}
+.step-pill{
+  flex:1;height:4px;border-radius:999px;background:var(--surface);transition:background .2s;
+}
+.step-pill.on{background:var(--ac)}
+.auth-footer-switch{
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--bd);
+  text-align:center;font-size:13.5px;color:var(--mut);
+}
+.link-btn{
+  background:none;border:none;padding:0;color:var(--ac);font:inherit;font-weight:600;cursor:pointer;
+}
+.link-btn:hover{text-decoration:underline}
+
+.type-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 4px}
+.type-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;
+  padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);
+  color:var(--tx);cursor:pointer;transition:all .15s;
+}
+.type-card:hover{border-color:var(--bd-strong);background:var(--surface)}
+.type-card.active{border-color:var(--ac);background:var(--ac-soft);color:var(--ac)}
+.type-card strong{font-size:13.5px}
+.type-card span{font-size:12px;color:var(--mut);font-weight:400}
+
+.spec-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px}
+.spec-chip{
+  padding:9px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--surface);
+  color:var(--tx2);font:inherit;font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;
+  transition:all .15s;
+}
+.spec-chip:hover{border-color:var(--ac)}
+.spec-chip.active{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
+
+/* ===== Portal Layout ===== */
+.portal{display:flex;min-height:100vh}
+.sidebar{
+  width:248px;flex-shrink:0;
+  background:var(--sidebar);border-right:1px solid var(--bd);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:18px 14px;position:sticky;top:0;height:100vh;
+}
+.sidebar-head{padding:4px 8px 16px;border-bottom:1px solid var(--bd)}
+.side-nav{display:grid;gap:4px;margin-top:16px}
+.side-link{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;padding:9px 12px;border-radius:10px;border:none;
+  background:transparent;color:var(--mut);font:inherit;font-size:13.5px;font-weight:600;
+  cursor:pointer;transition:all .15s;text-align:left;
+}
+.side-link .left{display:flex;align-items:center;gap:10px}
+.side-link:hover{background:var(--surface);color:var(--tx)}
+.side-link.active{background:var(--ac-soft);color:var(--ac)}
+.side-badge{
+  padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;
+  background:var(--surface);color:var(--tx2);border:1px solid var(--bd);
+}
+.side-link.active .side-badge{background:var(--ac);color:var(--acx);border-color:transparent}
+
+.user-box{
+  border-top:1px solid var(--bd);padding-top:14px;margin-top:14px;
+}
+.user-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding:4px}
+.avatar{
+  width:34px;height:34px;border-radius:10px;background:var(--ac-soft);color:var(--ac);
+  border:1px solid var(--ac-bd);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex-shrink:0;
+}
+.user-meta{min-width:0}
+.user-name{color:var(--tx);font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{color:var(--mut);font-size:12px}
+
+.main-area{flex:1;min-width:0;display:flex;flex-direction:column}
+.portal-header{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  background:rgba(255,255,255,.8);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--bd);padding:13px 28px;position:sticky;top:0;z-index:10;
+}
+[data-theme="dark"] .portal-header{background:rgba(17,17,20,.82)}
+.portal-header h2{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.header-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+.content{padding:24px 28px 72px;max-width:980px;width:100%}
+
+@media(max-width:860px){
+  .portal{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--bd);padding:14px}
+  .side-nav{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));margin-top:10px}
+  .user-box{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .user-row{margin-bottom:0}
+  .portal-header,.content{padding-left:16px;padding-right:16px}
+}
+
+/* ===== Shared Controls & Cards ===== */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  font-size:12px;font-weight:600;border:1px solid var(--bd);background:var(--card);color:var(--mut);
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-bd)}
+.pill.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-bd)}
+
+.icon-btn{
+  width:34px;height:34px;padding:0;border-radius:9px;border:1px solid var(--bd);
+  background:var(--card);color:var(--tx2);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;
+}
+.icon-btn:hover{background:var(--surface);color:var(--tx);border-color:var(--bd-strong)}
+
+.card{
+  background:var(--card);border:1px solid var(--bd);border-radius:16px;
+  padding:20px 22px;margin:14px 0;box-shadow:var(--shadow);
+}
+.card:first-child{margin-top:0}
+.card.danger{border-color:var(--err-bd)}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:780px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dash-grid{grid-template-columns:1fr}
+}
+.kpi{
+  background:var(--card);border:1px solid var(--bd);border-radius:14px;
+  padding:15px 16px;box-shadow:var(--shadow-sm);
+}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);margin-bottom:8px}
+.kpi .val{font-size:25px;font-weight:750;line-height:1.1;letter-spacing:-.02em}
+.kpi .lbl{font-size:12.5px;color:var(--mut);font-weight:600}
+
+label{display:block;font-weight:600;font-size:13px;margin:13px 0 5px;color:var(--tx)}
+label:first-child{margin-top:0}
+.hint{color:var(--mut);font-size:12.5px;font-weight:400}
+
+input,select,textarea{
+  width:100%;padding:9.5px 12px;border:1px solid var(--bd);border-radius:10px;
+  background:var(--card);color:var(--tx);font:inherit;font-size:14px;
+  transition:border-color .15s,box-shadow .15s;
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft);
+}
+button:focus-visible,a.btn:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+
+details{margin-top:14px;border-top:1px solid var(--bd);padding-top:12px}
+summary{cursor:pointer;color:var(--mut);font-size:13px;font-weight:600;user-select:none}
+summary:hover{color:var(--tx)}
+
+.toggle-row{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px}
+.toggle-row input[type=checkbox]{width:auto;accent-color:var(--ac);cursor:pointer}
+.toggle-row label{margin:0;font-weight:500;cursor:pointer}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.btn-std,button.btn-std,a.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:inherit;font-size:13.5px;font-weight:600;padding:9px 15px;border-radius:10px;
+  border:1px solid var(--bd);background:var(--card);color:var(--tx);
+  text-decoration:none;cursor:pointer;transition:all .15s;box-shadow:var(--shadow-sm);
+}
+.btn-std:hover:not(:disabled),a.btn:hover{background:var(--surface);border-color:var(--bd-strong);text-decoration:none}
+.btn-std.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.btn-std.primary:hover:not(:disabled){background:var(--ac-hover);border-color:var(--ac-hover)}
+.btn-std.danger-btn{background:var(--err);color:#fff;border-color:var(--err)}
+.btn-std.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--mut);padding:6px 10px}
+.btn-std.ghost:hover{background:var(--surface);color:var(--tx)}
+.btn-std.small,a.btn.small{padding:6.5px 12px;font-size:13px;border-radius:9px}
+.btn-std:disabled{opacity:.55;cursor:not-allowed}
+
+.examples{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.chip{
+  border:1px solid var(--bd);background:var(--surface);color:var(--tx2);font:inherit;
+  font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:999px;cursor:pointer;transition:all .15s;
+}
+.chip:hover{color:var(--ac);border-color:var(--ac-bd);background:var(--ac-soft)}
+
+.note{font-size:12.5px;color:var(--mut);margin:12px 0 0}
+.banner{
+  border-radius:12px;padding:11px 14px;font-size:13.5px;margin:12px 0;
+  border:1px solid var(--bd);background:var(--surface);
+}
+.banner.warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-bd)}
+.banner.err{color:var(--err);background:var(--err-bg);border-color:var(--err-bd)}
+.banner.ok{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-bd)}
+
+.welcome-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 20px;margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.welcome-bar strong{font-size:16px;display:block}
+.welcome-bar .hint{display:block;margin-top:2px}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.badge{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  font-size:11.5px;font-weight:650;background:var(--ac-soft);color:var(--ac);border:1px solid var(--ac-bd);
+}
+.badge.muted{background:var(--surface);color:var(--mut);border-color:var(--bd)}
+.badge.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+.badge.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+.badge.sky{background:var(--sky-bg);color:var(--sky);border-color:transparent}
+
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+@media(max-width:620px){.plan{grid-template-columns:1fr}}
+.plan-item{background:var(--surface);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.plan dt{color:var(--mut);font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.plan dd{margin:3px 0 0;font-weight:600;font-size:13.5px;word-break:break-word}
+
+.bar{height:8px;border-radius:99px;background:var(--surface);overflow:hidden;margin:10px 0 6px}
+.bar>i{display:block;height:100%;width:0;background:var(--ac);transition:width .35s ease}
+
+.results-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.stats-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stat{background:var(--surface);border:1px solid var(--bd);border-radius:9px;padding:5px 10px;font-size:12.5px;color:var(--tx2)}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{
+  padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;
+  border:1px solid var(--bd);background:var(--card);color:var(--mut);cursor:pointer;transition:all .15s;
+}
+.tab:hover{color:var(--tx)}
+.tab.active{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.search-box{max-width:260px;padding:7px 11px;font-size:13px}
+
+.list-row{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 0;border-top:1px solid var(--bd);flex-wrap:wrap;
+}
+.list-row:first-child{border-top:none;padding-top:0}
+
+/* ===== Polished Single-Column Lead Cards ===== */
+.lead{padding:20px 22px;transition:border-color .15s, box-shadow .15s}
+.lead:hover{border-color:var(--bd-strong)}
+.lead-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.lead-id{display:flex;align-items:flex-start;gap:12px}
+.rank{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:30px;height:30px;padding:0 8px;border-radius:9px;
+  background:var(--ac-soft);color:var(--ac);border:1px solid var(--ac-bd);
+  font-weight:750;font-size:13px;flex-shrink:0;margin-top:1px;
+}
+.lead-id h2{font-size:17px;margin:0;line-height:1.3;font-weight:700}
+.lead-sub{color:var(--mut);font-size:13px;margin-top:4px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lead-sub span,.lead-sub a{display:inline-flex;align-items:center;gap:5px}
+
+.score-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;
+  background:var(--surface);border:1px solid var(--bd);color:var(--tx2);white-space:nowrap;
+}
+.score-pill.high{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+
+.lead-block{margin-top:14px}
+.block-label{
+  font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--mut);margin-bottom:6px;display:flex;align-items:center;gap:6px;
+}
+.reasons-list{
+  margin:0;padding:0;list-style:none;display:grid;gap:5px;
+}
+.reasons-list li{
+  display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--tx2);
+}
+.reasons-list li::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--warn);
+  margin-top:7px;flex-shrink:0;
+}
+.opener{
+  background:var(--surface);border:1px solid var(--bd);border-left:3px solid var(--ac);
+  border-radius:10px;padding:12px 14px;margin:0;white-space:pre-wrap;
+  font-size:13.5px;line-height:1.58;color:var(--tx);
+}
+.lead-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+
+.pipeline-controls{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;
+  padding-top:12px;border-top:1px solid var(--bd);
+}
+.pipeline-controls select{width:auto;padding:6.5px 10px;font-size:13px}
+.pipeline-controls input{flex:1;min-width:180px;padding:6.5px 10px;font-size:13px}
+
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:40px}
+.pw-eye{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border:none;background:transparent;color:var(--mut);
+  display:inline-flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;
+}
+.pw-eye:hover{color:var(--tx);background:var(--surface)}
+
+.empty-state{
+  text-align:center;padding:28px 18px;
+}
+.empty-ico{
+  width:42px;height:42px;margin:0 auto 10px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--bd);color:var(--mut);
+  display:flex;align-items:center;justify-content:center;
+}
+.empty-state strong{display:block;font-size:14.5px;margin-bottom:4px}
+.empty-state p{margin:0 0 14px;color:var(--mut);font-size:13px}
+
+.btn-std.danger-ghost{color:var(--err);border-color:var(--err-bd);background:var(--err-bg)}
+
+.toast-stack{
+  position:fixed;right:20px;bottom:20px;z-index:100;
+  display:grid;gap:8px;max-width:340px;pointer-events:none;
+}
+.toast{
+  pointer-events:auto;display:flex;align-items:center;gap:10px;
+  padding:11px 14px;border-radius:12px;
+  background:var(--card);color:var(--tx);border:1px solid var(--bd);
+  box-shadow:var(--shadow-lg);font-size:13.5px;font-weight:500;
+  animation:toastIn .18s ease-out;
+}
+.toast.ok{border-color:var(--ok-bd);color:var(--ok);background:var(--ok-bg)}
+.toast.err{border-color:var(--err-bd);color:var(--err);background:var(--err-bg)}
+.toast.warn{border-color:var(--warn-bd);color:var(--warn);background:var(--warn-bg)}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. STANDALONE LOGIN / REGISTER SCREEN ==================== -->
+<div id="authShell" class="auth-wrap hidden">
+  <div class="auth-topbar">
+    <div class="brand-mark">
+      <span class="brand-logo">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 8C7 3 3 3 2 6c1 3 4 4 8 3m5-1c2-5 6-5 7-2-1 3-4 4-8 3"/><rect x="4" y="9" width="16" height="12" rx="5"/><path d="M8 14h.01M16 14h.01M9 18c2 1.5 4 1.5 6 0"/></svg>
+      </span>
+      Sales Saathi
+    </div>
+    <button type="button" class="icon-btn theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme"></button>
+  </div>
+
+  <main class="auth-main">
+    <div class="auth-hero">
+      <span class="eyebrow">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        For Freelancers &amp; Small Companies
+      </span>
+      <h1>Find businesses that need your work right now.</h1>
+      <p>Enroll your agency or freelance profile once, discover companies with missing website signals, and pitch them with tailored AI openers.</p>
+      <ul class="feature-list">
+        <li>
+          <span class="feature-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <div><strong>Smart client discovery</strong><span>Search Google Maps &amp; Web and audit live websites automatically.</span></div>
+        </li>
+        <li>
+          <span class="feature-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg></span>
+          <div><strong>Gemini-written outreach</strong><span>Every ranked business gets a personalized message grounded in real checks.</span></div>
+        </li>
+        <li>
+          <span class="feature-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>
+          <div><strong>Built-in project pipeline</strong><span>Track leads from New → Contacted → Replied → Won and export CSV.</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <div id="authMsg" class="banner hidden" role="status"></div>
+
+      <!-- Sign In View -->
+      <div id="loginBox">
+        <h2>Sign in to your portal</h2>
+        <p class="sub-txt">Enter your work email and password to continue.</p>
+        <form id="loginForm">
+          <label for="loginEmail">Work email</label>
+          <input id="loginEmail" type="email" required placeholder="hello@pixelcraft.in">
+          <label for="loginPassword">Password</label>
+          <div class="pw-wrap">
+            <input id="loginPassword" type="password" required placeholder="••••••••">
+            <button type="button" class="pw-eye" data-pw-toggle="loginPassword" aria-label="Show password"></button>
+          </div>
+          <div class="actions">
+            <button type="submit" id="loginSubmitBtn" class="btn-std primary" style="width:100%">Sign in</button>
+          </div>
+        </form>
+        <div class="auth-footer-switch">
+          New to Sales Saathi? <button type="button" id="goRegisterBtn" class="link-btn">Create an account</button>
+        </div>
+      </div>
+
+      <!-- 2-Step Registration View -->
+      <div id="registerBox" class="hidden">
+        <div class="step-dots">
+          <div id="stepBar1" class="step-pill on"></div>
+          <div id="stepBar2" class="step-pill"></div>
+        </div>
+        <h2 id="regHeading">Create your account</h2>
+        <p id="regSub" class="sub-txt">Step 1 of 2 · Your company or freelance identity</p>
+
+        <form id="registerForm">
+          <div id="regStep1">
+            <label>I am enrolling as</label>
+            <div class="type-cards">
+              <button type="button" class="type-card acct-type active" data-type="company">
+                <strong>Small Company</strong>
+                <span>Studio, agency, or team</span>
+              </button>
+              <button type="button" class="type-card acct-type" data-type="freelancer">
+                <strong>Freelancer</strong>
+                <span>Independent consultant</span>
+              </button>
+            </div>
+
+            <label for="regCompany" id="regCompanyLabel">Company / Studio name</label>
+            <input id="regCompany" required placeholder="PixelCraft Studio">
+
+            <div class="row">
+              <div>
+                <label for="regEmail">Work email</label>
+                <input id="regEmail" type="email" required placeholder="hello@pixelcraft.in">
+              </div>
+              <div>
+                <label for="regPassword">Password <span class="hint">(6+ chars)</span></label>
+                <div class="pw-wrap">
+                  <input id="regPassword" type="password" required minlength="6" placeholder="••••••••">
+                  <button type="button" class="pw-eye" data-pw-toggle="regPassword" aria-label="Show password"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="button" id="regNextBtn" class="btn-std primary" style="width:100%">Continue →</button>
+            </div>
+          </div>
+
+          <div id="regStep2" class="hidden">
+            <label>What do you specialize in?</label>
+            <div class="spec-chips">
+              <button type="button" class="spec-chip active" data-spec="Web Design & Redesign">Web Design</button>
+              <button type="button" class="spec-chip" data-spec="Online Booking & Appointments">Online Booking</button>
+              <button type="button" class="spec-chip" data-spec="Online Ordering & E-Commerce">Online Ordering</button>
+              <button type="button" class="spec-chip" data-spec="Local SEO & Speed Optimization">Local SEO</button>
+            </div>
+
+            <label for="regService">Service you sell</label>
+            <input id="regService" value="a modern mobile-friendly website" required>
+
+            <label for="regKeywords">Keywords showing they already have it</label>
+            <input id="regKeywords" value="contact, portfolio, services">
+
+            <div class="row">
+              <div>
+                <label for="regCity">Target city <span class="hint">(optional)</span></label>
+                <input id="regCity" placeholder="Mumbai">
+              </div>
+              <div>
+                <label for="regCountry">Country code</label>
+                <input id="regCountry" value="in" maxlength="2">
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="button" id="regBackBtn" class="btn-std">← Back</button>
+              <button type="submit" id="regSubmitBtn" class="btn-std primary" style="flex:1">Create Account &amp; Enter</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="auth-footer-switch">
+          Already have an account? <button type="button" id="goLoginBtn" class="link-btn">Sign in</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div style="text-align:center;font-size:12.5px;color:var(--mut)">
+    Runs locally on your machine · Your API keys and SQLite data stay private
+  </div>
+</div>
+
+<!-- ==================== 2. AUTHENTICATED PORTAL SHELL ==================== -->
+<div id="portalShell" class="portal hidden">
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-head">
+        <div class="brand-mark">
+          <span class="brand-logo">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M9 8C7 3 3 3 2 6c1 3 4 4 8 3m5-1c2-5 6-5 7-2-1 3-4 4-8 3"/><rect x="4" y="9" width="16" height="12" rx="5"/><path d="M8 14h.01M16 14h.01M9 18c2 1.5 4 1.5 6 0"/></svg>
+          </span>
+          Sales Saathi
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="side-link active" data-route="dashboard">
+          <span class="left"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</span>
+        </button>
+        <button type="button" class="side-link" data-route="finder">
+          <span class="left"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Find Projects</span>
+        </button>
+        <button type="button" class="side-link" data-route="pipeline">
+          <span class="left"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved Pipeline</span>
+          <span id="pipeCount" class="side-badge">0</span>
+        </button>
+        <button type="button" class="side-link" data-route="history">
+          <span class="left"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Search History</span>
+        </button>
+        <button type="button" class="side-link" data-route="settings">
+          <span class="left"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.84 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.67 0-1.25.4-1.51 1z"/></svg>Settings</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="user-box">
+      <div class="user-row">
+        <div id="userAvatar" class="avatar">LS</div>
+        <div class="user-meta">
+          <div id="userName" class="user-name">Company</div>
+          <div id="userRole" class="user-role">Small Company</div>
+        </div>
+      </div>
+      <button type="button" id="logoutBtn" class="btn-std small" style="width:100%">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="portal-header">
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="header-tools">
+        <span id="serperPill" class="pill"><span class="dot"></span>Serper</span>
+        <span id="llmPill" class="pill"><span class="dot"></span>Gemini AI</span>
+        <button type="button" class="icon-btn theme-toggle" title="Toggle light/dark theme" aria-label="Toggle theme"></button>
+        <button type="button" id="quickSearchBtn" class="btn-std primary small">+ New Search</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div id="setup" class="banner warn hidden"></div>
+      <div id="aiNotice" class="banner hidden"></div>
+
+      <!-- Page: Dashboard -->
+      <section id="viewDashboard">
+        <div class="welcome-bar">
+          <div>
+            <strong id="dashWelcome">Welcome back</strong>
+            <span id="dashSub" class="hint"></span>
+          </div>
+          <div class="actions" style="margin-top:0">
+            <button type="button" class="btn-std primary small" id="dashNewSearchBtn">Find New Projects</button>
+            <button type="button" class="btn-std small" id="dashOpenPipeBtn">Open Pipeline</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-top"><span class="lbl">Searches Run</span><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><div class="val" id="kpiRuns">0</div></div>
+          <div class="kpi"><div class="kpi-top"><span class="lbl">Saved Projects</span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div><div class="val" id="kpiSaved">0</div></div>
+          <div class="kpi"><div class="kpi-top"><span class="lbl">Contacted</span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg></div><div class="val" id="kpiContacted">0</div></div>
+          <div class="kpi"><div class="kpi-top"><span class="lbl">Replied</span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="val" id="kpiReplied">0</div></div>
+          <div class="kpi"><div class="kpi-top"><span class="lbl">Won Clients</span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><div class="val" id="kpiWon">0</div></div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card" style="margin:0">
+            <div class="section-head">
+              <strong>Recent Searches</strong>
+              <button type="button" class="btn-std ghost small" id="dashViewHistoryBtn">View all →</button>
+            </div>
+            <div id="dashRuns"><p class="hint">No searches run yet.</p></div>
+          </div>
+          <div class="card" style="margin:0">
+            <div class="section-head">
+              <strong>Latest Saved Projects</strong>
+              <button type="button" class="btn-std ghost small" id="dashViewPipeBtn">View all →</button>
+            </div>
+            <div id="dashProjects"><p class="hint">No projects saved yet.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page: Find Projects -->
+      <section id="viewFinder" class="hidden">
+        <form id="form" class="card" autocomplete="off">
+          <div class="section-head" style="margin-bottom:6px">
+            <label for="prompt" style="margin:0">What businesses do you want to work with? <span class="hint">One plain sentence works best with Gemini AI</span></label>
+            <button type="button" id="applyProfileBtn" class="btn-std small">Load profile defaults</button>
+          </div>
+          <input id="prompt" required placeholder="e.g. film studios in Mumbai, I build modern portfolio websites" maxlength="200">
+          <div class="examples">
+            <span class="hint">Quick fill:</span>
+            <button type="button" class="chip" data-example="film studios in Mumbai" data-service="a modern portfolio website" data-kw="showreel, portfolio, contact, book">Film studios in Mumbai</button>
+            <button type="button" class="chip" data-example="dental clinics in Indore" data-service="a website with online booking" data-kw="book, appointment">Dental clinics in Indore</button>
+            <button type="button" class="chip" data-example="bakeries in Pune" data-service="online ordering" data-kw="order online, add to cart, menu">Bakeries in Pune</button>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="service">What do you sell? <span class="hint">optional</span></label>
+              <input id="service" placeholder="a modern mobile-friendly website">
+            </div>
+            <div>
+              <label for="action_keywords">Words that show they already have it <span class="hint">optional, comma separated</span></label>
+              <input id="action_keywords" placeholder="showreel, portfolio, contact, book">
+            </div>
+          </div>
+
+          <details>
+            <summary>More options (location, search source, limits)</summary>
+            <div class="row">
+              <div><label for="action_label">Name of that feature</label><input id="action_label" placeholder="online booking"></div>
+              <div><label for="location">City (if not in the prompt)</label><input id="location" placeholder="Mumbai"></div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="mode">Search where</label>
+                <select id="mode">
+                  <option value="">Both Maps + Web (recommended)</option>
+                  <option value="maps">Google Maps (local businesses)</option>
+                  <option value="search">Google Web (businesses with websites)</option>
+                </select>
+              </div>
+              <div><label for="limit">How many businesses to check <span class="hint">max <span id="maxlimit">50</span></span></label><input id="limit" type="number" min="1" max="50" value="20"></div>
+            </div>
+            <div class="row">
+              <div><label for="top">How many leads to list</label><input id="top" type="number" min="1" max="50" value="10"></div>
+              <div><label for="country">Country code</label><input id="country" value="in" maxlength="2"></div>
+            </div>
+          </details>
+
+          <div id="llmToggleWrap" class="toggle-row hidden">
+            <input type="checkbox" id="use_llm" checked>
+            <label for="use_llm">Use Gemini AI for query planning &amp; custom openers</label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="planBtn" class="btn-std">Preview plan (free)</button>
+            <button type="submit" id="runBtn" class="btn-std primary">Find leads</button>
+          </div>
+          <p class="note">Finding leads uses Serper credits (plan preview uses none). Each website is visited once, politely, and pages that block bots are skipped.</p>
+        </form>
+
+        <div id="msg" class="banner hidden" role="status"></div>
+
+        <section id="planBox" class="card hidden" aria-live="polite">
+          <div class="section-head">
+            <strong>Search plan</strong>
+            <span id="planSrc" class="badge muted"></span>
+          </div>
+          <dl class="plan" id="plan"></dl>
+        </section>
+
+        <section id="progress" class="card hidden" aria-live="polite">
+          <div class="section-head">
+            <strong id="stage">Working…</strong>
+            <span id="pctLabel" class="hint">0%</span>
+          </div>
+          <div class="bar"><i id="barfill"></i></div>
+          <div class="hint" id="stageMsg"></div>
+        </section>
+
+        <section id="results" class="hidden">
+          <div class="card">
+            <div class="results-bar">
+              <div>
+                <strong id="summary"></strong>
+                <div id="statsGrid" class="stats-grid"></div>
+              </div>
+              <div class="actions" style="margin-top:0">
+                <a id="dlcsv" class="btn small hidden">Download CSV</a>
+                <a id="dlhtml" class="btn small hidden">Download HTML report</a>
+              </div>
+            </div>
+          </div>
+
+          <div id="toolbar" class="toolbar hidden">
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab active" data-filter="all">All (<span id="cntAll">0</span>)</button>
+              <button type="button" class="tab" data-filter="site">Has website (<span id="cntSite">0</span>)</button>
+              <button type="button" class="tab" data-filter="nosite">No website (<span id="cntNoSite">0</span>)</button>
+            </div>
+            <input id="filterText" class="search-box" type="search" placeholder="Filter projects by name or reason…">
+          </div>
+
+          <div id="leads"></div>
+        </section>
+      </section>
+
+      <!-- Page: Saved Pipeline -->
+      <section id="viewPipeline" class="hidden">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <strong style="font-size:16.5px">Saved Client Pipeline</strong>
+              <div class="hint">Track leads from New → Contacted → Replied → Won.</div>
+            </div>
+            <a href="/api/projects/csv" class="btn small">Export Pipeline CSV</a>
+          </div>
+          <div class="toolbar" style="margin:12px 0 0">
+            <div class="tabs" id="pipeStatusTabs">
+              <button type="button" class="tab active" data-pstatus="all">All (0)</button>
+              <button type="button" class="tab" data-pstatus="new">New (0)</button>
+              <button type="button" class="tab" data-pstatus="contacted">Contacted (0)</button>
+              <button type="button" class="tab" data-pstatus="replied">Replied (0)</button>
+              <button type="button" class="tab" data-pstatus="won">Won (0)</button>
+              <button type="button" class="tab" data-pstatus="archived">Archived (0)</button>
+            </div>
+            <input id="pipeSearch" class="search-box" type="search" placeholder="Search saved projects…">
+          </div>
+        </div>
+        <div id="pipeList"></div>
+      </section>
+
+      <!-- Page: Search History -->
+      <section id="viewHistory" class="hidden">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <strong style="font-size:16.5px">Search History</strong>
+              <div class="hint">Reopen any past search instantly without spending Serper credits.</div>
+            </div>
+            <button type="button" class="btn-std primary small" id="histNewSearchBtn">+ New Search</button>
+          </div>
+          <div id="historyList" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- Page: Settings -->
+      <section id="viewSettings" class="hidden">
+        <form id="profileForm" class="card">
+          <h2 style="margin:0 0 4px;font-size:18px">Company / Freelancer Profile</h2>
+          <p class="hint" style="margin:0 0 14px">Pre-fills new searches and personalizes your AI outreach openers.</p>
+          <div id="profMsg" class="banner hidden"></div>
+          <div class="row">
+            <div>
+              <label for="profType">Account type</label>
+              <select id="profType">
+                <option value="company">Small Company / Agency</option>
+                <option value="freelancer">Freelancer</option>
+              </select>
+            </div>
+            <div>
+              <label for="profCompany">Company / Display name</label>
+              <input id="profCompany" required>
+            </div>
+          </div>
+          <div class="row">
+            <div><label for="profContact">Contact name</label><input id="profContact"></div>
+            <div><label for="profSpecialty">Specialty</label><input id="profSpecialty"></div>
+          </div>
+          <div class="row">
+            <div><label for="profService">What service do you offer?</label><input id="profService"></div>
+            <div><label for="profKeywords">Feature keywords</label><input id="profKeywords"></div>
+          </div>
+          <div class="row">
+            <div><label for="profCity">Default city</label><input id="profCity"></div>
+            <div><label for="profCountry">Country code</label><input id="profCountry" maxlength="2"></div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="saveProfBtn" class="btn-std primary">Save Profile</button>
+          </div>
+        </form>
+
+        <form id="passwordForm" class="card">
+          <h2 style="margin:0 0 4px;font-size:18px">Change Password</h2>
+          <div id="pwdMsg" class="banner hidden"></div>
+          <div class="row">
+            <div>
+              <label for="curPwd">Current password</label>
+              <div class="pw-wrap">
+                <input id="curPwd" type="password" required>
+                <button type="button" class="pw-eye" data-pw-toggle="curPwd" aria-label="Show password"></button>
+              </div>
+            </div>
+            <div>
+              <label for="newPwd">New password <span class="hint">min 6 chars</span></label>
+              <div class="pw-wrap">
+                <input id="newPwd" type="password" required minlength="6">
+                <button type="button" class="pw-eye" data-pw-toggle="newPwd" aria-label="Show password"></button>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" id="savePwdBtn" class="btn-std">Update Password</button>
+          </div>
+        </form>
+
+        <form id="deleteAccountForm" class="card danger">
+          <h2 style="margin:0 0 4px;font-size:18px;color:var(--err)">Delete Account</h2>
+          <p class="hint" style="margin:0 0 10px">Permanently deletes your profile, saved projects, and search history.</p>
+          <div id="delMsg" class="banner hidden"></div>
+          <label for="delPwd">Confirm your password to delete</label>
+          <input id="delPwd" type="password" required placeholder="Enter your password">
+          <div class="actions">
+            <button type="submit" class="btn-std danger-btn">Delete Account Permanently</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const SPECIALTIES = {
+  'Web Design & Redesign': {service: 'a modern mobile-friendly website', kw: 'contact, portfolio, services', label: 'modern website'},
+  'Online Booking & Appointments': {service: 'a website with online booking', kw: 'book, appointment, schedule', label: 'online booking'},
+  'Online Ordering & E-Commerce': {service: 'online ordering and menu setup', kw: 'order online, add to cart, menu', label: 'online ordering'},
+  'Local SEO & Speed Optimization': {service: 'SEO optimization and faster website', kw: 'reviews, blog, contact', label: 'SEO setup'},
+};
+
+const TITLES = {
+  dashboard: 'Dashboard',
+  finder: 'Find Projects',
+  pipeline: 'Saved Pipeline',
+  history: 'Search History',
+  settings: 'Profile & Settings',
+};
+
+const STATUS_BADGE = {
+  new: 'badge',
+  contacted: 'badge warn',
+  replied: 'badge sky',
+  won: 'badge ok',
+  archived: 'badge muted',
+};
+
+const SUN_SVG = '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+const MOON_SVG = '<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const EYE_SVG = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF_SVG = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17.94 17.94A10.1 10.1 0 0 1 12 20c-7 0-11-8-11-8a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+function toast(text, kind = 'ok') {
+  const stack = $('toastStack');
+  if (!stack) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + kind;
+  el.textContent = text;
+  stack.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .2s'; }, 2400);
+  setTimeout(() => el.remove(), 2650);
+}
+
+async function withBusy(btn, busyLabel, fn) {
+  if (!btn) return fn();
+  const prev = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = busyLabel;
+  try {
+    return await fn();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prev;
+  }
+}
+
+document.querySelectorAll('.pw-eye').forEach(btn => {
+  btn.innerHTML = EYE_SVG;
+  btn.addEventListener('click', () => {
+    const inp = $(btn.dataset.pwToggle);
+    if (!inp) return;
+    const isPw = inp.type === 'password';
+    inp.type = isPw ? 'text' : 'password';
+    btn.innerHTML = isPw ? EYE_OFF_SVG : EYE_SVG;
+  });
+});
+
+let timer = null;
+let lastJob = null;
+let activeFilter = 'all';
+let pipeFilter = 'all';
+let llmAvailable = false;
+let currentAccount = null;
+let savedProjects = [];
+let recentRuns = [];
+let regAccountType = 'company';
+let regSpecialty = 'Web Design & Redesign';
+
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  localStorage.setItem('ls_theme', dark ? 'dark' : 'light');
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
+    btn.innerHTML = dark ? SUN_SVG : MOON_SVG;
+  });
+}
+applyTheme(localStorage.getItem('ls_theme') || 'light');
+
+document.querySelectorAll('.theme-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+});
+
+function show(id, on = true) { $(id).classList.toggle('hidden', !on); }
+function banner(id, text, kind = '') {
+  const el = $(id);
+  el.className = 'banner ' + kind;
+  el.textContent = text;
+  show(id, !!text);
+}
+
+async function api(url, method = 'GET', body = null) {
+  const opts = {method, headers: {}};
+  if (body !== null) {
+    opts.headers['Content-Type'] = 'application/json';
+    opts.body = JSON.stringify(body);
+  }
+  const r = await fetch(url, opts);
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || 'Something went wrong');
+  return data;
+}
+
+function setRegStep(step) {
+  const s1 = step === 1;
+  show('regStep1', s1);
+  show('regStep2', !s1);
+  $('stepBar1').classList.add('on');
+  $('stepBar2').classList.toggle('on', !s1);
+  $('regSub').textContent = s1 ? 'Step 1 of 2 · Your company or freelance identity' : 'Step 2 of 2 · What services do you offer?';
+}
+
+function showAuthMode(mode) {
+  const isReg = mode === 'register';
+  show('loginBox', !isReg);
+  show('registerBox', isReg);
+  if (isReg) setRegStep(1);
+  banner('authMsg', '');
+}
+
+function navigate(route, push = true) {
+  const clean = (route || '').replace(/^\/+/, '');
+  if (!currentAccount) {
+    const authTarget = clean === 'register' ? 'register' : 'login';
+    if (push && location.pathname !== '/' + authTarget) {
+      history.pushState(null, '', '/' + authTarget);
+    }
+    show('authShell', true);
+    show('portalShell', false);
+    showAuthMode(authTarget);
+    return;
+  }
+
+  const target = TITLES[clean] ? clean : 'dashboard';
+  if (push && location.pathname !== '/' + target) {
+    history.pushState(null, '', '/' + target);
+  }
+  show('authShell', false);
+  show('portalShell', true);
+  $('pageTitle').textContent = TITLES[target];
+  document.querySelectorAll('.side-link').forEach(b => b.classList.toggle('active', b.dataset.route === target));
+  show('viewDashboard', target === 'dashboard');
+  show('viewFinder', target === 'finder');
+  show('viewPipeline', target === 'pipeline');
+  show('viewHistory', target === 'history');
+  show('viewSettings', target === 'settings');
+
+  if (target === 'dashboard') loadDashboard();
+  if (target === 'pipeline' || target === 'history') loadPipeline();
+}
+
+function initials(name) {
+  const parts = String(name || 'LS').trim().split(/\s+/);
+  return ((parts[0]?.[0] || 'L') + (parts[1]?.[0] || parts[0]?.[1] || 'S')).toUpperCase();
+}
+
+function applyAccountDefaults() {
+  if (!currentAccount) return;
+  if (currentAccount.service_offer) $('service').value = currentAccount.service_offer;
+  if (currentAccount.action_keywords) $('action_keywords').value = currentAccount.action_keywords;
+  if (currentAccount.action_label) $('action_label').value = currentAccount.action_label;
+  if (currentAccount.default_city) $('location').value = currentAccount.default_city;
+  if (currentAccount.country) $('country').value = currentAccount.country;
+}
+
+function renderAccountUI() {
+  if (!currentAccount) return;
+  $('userAvatar').textContent = initials(currentAccount.company_name);
+  $('userName').textContent = currentAccount.company_name;
+  $('userRole').textContent = currentAccount.account_type === 'freelancer' ? 'Freelancer' : 'Small Company';
+
+  $('dashWelcome').textContent = `Welcome back, ${currentAccount.company_name}`;
+  $('dashSub').textContent = currentAccount.service_offer
+    ? `Specialty: ${currentAccount.specialty || 'Services'} · Offering: ${currentAccount.service_offer}`
+    : 'Your client discovery & outreach workspace';
+
+  $('profType').value = currentAccount.account_type || 'company';
+  $('profCompany').value = currentAccount.company_name || '';
+  $('profContact').value = currentAccount.contact_name || '';
+  $('profSpecialty').value = currentAccount.specialty || '';
+  $('profService').value = currentAccount.service_offer || '';
+  $('profKeywords').value = currentAccount.action_keywords || '';
+  $('profCity').value = currentAccount.default_city || '';
+  $('profCountry').value = currentAccount.country || 'in';
+
+  applyAccountDefaults();
+}
+
+async function loadDashboard() {
+  if (!currentAccount) return;
+  try {
+    const d = await api('/api/dashboard');
+    $('kpiRuns').textContent = d.runs_count ?? 0;
+    $('kpiSaved').textContent = d.projects_total ?? 0;
+    $('kpiContacted').textContent = d.by_status?.contacted ?? 0;
+    $('kpiReplied').textContent = d.by_status?.replied ?? 0;
+    $('kpiWon').textContent = d.by_status?.won ?? 0;
+    $('pipeCount').textContent = d.projects_total ?? 0;
+
+    $('dashRuns').innerHTML = d.recent_runs?.length
+      ? d.recent_runs.map(r => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(r.niche || r.prompt)}</strong>${r.location ? ' · ' + esc(r.location) : ''}
+            <div class="hint">${r.listed_count} projects · ${esc((r.created_at || '').slice(0, 10))}</div>
+          </div>
+          <button type="button" class="btn-std small" data-open-run="${esc(r.id)}">Open Results</button>
+        </div>`).join('')
+      : '<p class="hint">No searches run yet. Click <strong>Find New Projects</strong> to start.</p>';
+
+    $('dashProjects').innerHTML = d.recent_projects?.length
+      ? d.recent_projects.map(p => `
+        <div class="list-row">
+          <div>
+            <strong>${esc(p.name)}</strong>${p.city ? ' · ' + esc(p.city) : ''}
+            <div class="hint">Score ${p.score} · ${(p.reasons || [])[0] ? esc(p.reasons[0]) : ''}</div>
+          </div>
+          <span class="${STATUS_BADGE[p.status] || 'badge'}">${esc(p.status.toUpperCase())}</span>
+        </div>`).join('')
+      : '<p class="hint">No saved projects yet.</p>';
+  } catch (err) {
+    $('dashRuns').innerHTML = `<div class="banner err">${esc(err.message)}</div>`;
+  }
+}
+
+async function loadPipeline() {
+  if (!currentAccount) return;
+  try {
+    const data = await api('/api/projects');
+    savedProjects = data.projects || [];
+    recentRuns = data.runs || [];
+    $('pipeCount').textContent = savedProjects.length;
+    renderPipelineList();
+    renderHistoryList();
+  } catch (err) {
+    $('pipeList').innerHTML = `<div class="banner err">${esc(err.message)}</div>`;
+  }
+}
+
+function emptyStateHtml(title, desc, btnText = '', route = '') {
+  return `
+    <div class="empty-state">
+      <div class="empty-ico"><svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+      <strong>${esc(title)}</strong>
+      <p>${esc(desc)}</p>
+      ${btnText ? `<button type="button" class="btn-std primary small" data-go-route="${esc(route)}">${esc(btnText)}</button>` : ''}
+    </div>`;
+}
+
+function renderHistoryList() {
+  if (!recentRuns.length) {
+    $('historyList').innerHTML = emptyStateHtml('No searches yet', 'Run your first client discovery search to build your history.', 'Find Projects', 'finder');
+    return;
+  }
+  $('historyList').innerHTML = recentRuns.map(r => `
+    <div class="list-row">
+      <div>
+        <strong>${esc(r.niche || r.prompt)}</strong>${r.location ? ' · ' + esc(r.location) : ''}
+        <div class="hint">Prompt: "${esc(r.prompt)}" · ${r.listed_count} projects · ${r.serper_requests || 0} Serper requests · ${esc((r.created_at || '').slice(0, 10))}</div>
+      </div>
+      <button type="button" class="btn-std small" data-open-run="${esc(r.id)}">Open Results</button>
+    </div>`).join('');
+}
+
+function contactMetaHtml(item) {
+  const site = item.website
+    ? `<a href="${esc(item.website)}" target="_blank" rel="noopener noreferrer"><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>${esc(item.website)}</a>`
+    : `<span><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>No website listed</span>`;
+  const phone = item.phone
+    ? `<span><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/></svg>${esc(item.phone)}</span>`
+    : '';
+  const email = item.email
+    ? `<span><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>${esc(item.email)}</span>`
+    : '';
+  return `<div class="lead-sub">${site}${phone}${email}</div>`;
+}
+
+function updatePipelineTabCounts() {
+  const counts = {all: savedProjects.length, new: 0, contacted: 0, replied: 0, won: 0, archived: 0};
+  savedProjects.forEach(p => { if (counts[p.status] !== undefined) counts[p.status]++; });
+  const labels = {all: 'All', new: 'New', contacted: 'Contacted', replied: 'Replied', won: 'Won', archived: 'Archived'};
+  document.querySelectorAll('#pipeStatusTabs button[data-pstatus]').forEach(btn => {
+    const st = btn.dataset.pstatus;
+    btn.textContent = `${labels[st] || st} (${counts[st] ?? 0})`;
+  });
+}
+
+function renderPipelineList() {
+  updatePipelineTabCounts();
+  const q = ($('pipeSearch')?.value || '').trim().toLowerCase();
+  const list = savedProjects.filter(p => {
+    if (pipeFilter !== 'all' && p.status !== pipeFilter) return false;
+    if (!q) return true;
+    return [p.name, p.city, p.website, p.notes, ...(p.reasons || [])].some(v => String(v || '').toLowerCase().includes(q));
+  });
+  if (!savedProjects.length) {
+    $('pipeList').innerHTML = `<div class="card">${emptyStateHtml('Your pipeline is empty', 'Run a search in Find Projects and click Save to Pipeline on promising leads.', 'Find Projects', 'finder')}</div>`;
+    return;
+  }
+  if (!list.length) {
+    $('pipeList').innerHTML = `<div class="card">${emptyStateHtml('No matching projects', 'Try clearing your filter or switching to another pipeline stage.')}</div>`;
+    return;
+  }
+  $('pipeList').innerHTML = list.map(p => `
+    <article class="card lead" data-proj="${esc(p.id)}">
+      <div class="lead-top">
+        <div class="lead-id">
+          <span class="${STATUS_BADGE[p.status] || 'badge'}" style="margin-top:3px">${esc(p.status.toUpperCase())}</span>
+          <div>
+            <h2>${esc(p.name)}${p.city ? ' · ' + esc(p.city) : ''}</h2>
+            ${contactMetaHtml(p)}
+          </div>
+        </div>
+        <span class="score-pill${p.score >= 8 ? ' high' : ''}">Score ${p.score}</span>
+      </div>
+      <div class="lead-block">
+        <div class="block-label">Why they need you</div>
+        <ul class="reasons-list">${(p.reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      </div>
+      <div class="lead-block">
+        <div class="block-label">Outreach opener</div>
+        <div class="opener">${esc(p.opener)}</div>
+      </div>
+      <div class="pipeline-controls">
+        <select data-status-id="${esc(p.id)}">
+          ${['new','contacted','replied','won','archived'].map(st => `<option value="${st}"${p.status === st ? ' selected' : ''}>Stage: ${st}</option>`).join('')}
+        </select>
+        <input data-note-id="${esc(p.id)}" value="${esc(p.notes || '')}" placeholder="Add outreach note…">
+        <button type="button" class="btn-std small" data-save-note="${esc(p.id)}">Save note</button>
+        <button type="button" class="btn-std small" data-copy="${esc(p.opener)}">Copy message</button>
+        <button type="button" class="btn-std ghost small" data-del-proj="${esc(p.id)}">Remove</button>
+      </div>
+    </article>`).join('');
+}
+
+function params() {
+  return {
+    prompt: $('prompt').value,
+    service: $('service').value,
+    action_keywords: $('action_keywords').value,
+    action_label: $('action_label').value,
+    location: $('location').value,
+    mode: $('mode').value,
+    limit: +$('limit').value,
+    top: +$('top').value,
+    country: $('country').value,
+    no_llm: llmAvailable ? !$('use_llm').checked : true
+  };
+}
+
+function renderPlan(p) {
+  if (!p || !p.queries) return;
+  const rows = [
+    ['Looking for', p.niche + (p.location && !p.niche.toLowerCase().includes(p.location.toLowerCase()) ? ' in ' + p.location : '')],
+    ['You sell', p.service || '(not set)'],
+    ['Checks for', (p.action_keywords || []).length ? p.action_keywords.join(', ') : '(general website checks only)'],
+    ['Searches', (p.queries || []).join(' | ') + ' via ' + p.mode]
+  ];
+  $('plan').innerHTML = rows.map(([k, v]) => `<div class="plan-item"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const badge = $('planSrc');
+  badge.textContent = p.from_llm ? 'Planned by Gemini AI' : 'From your typed inputs';
+  badge.className = p.from_llm ? 'badge' : 'badge muted';
+  show('planBox');
+}
+
+function isSaved(lead) {
+  return savedProjects.some(p => p.name.toLowerCase() === (lead.name || '').toLowerCase() && (p.website || '') === (lead.website || ''));
+}
+
+function renderLeadCards() {
+  if (!lastJob) return;
+  const q = $('filterText').value.trim().toLowerCase();
+  const filtered = (lastJob.leads || []).filter(l => {
+    if (activeFilter === 'site' && !l.website) return false;
+    if (activeFilter === 'nosite' && l.website) return false;
+    if (!q) return true;
+    return [l.name, l.city, l.website, ...(l.reasons || [])].some(v => String(v || '').toLowerCase().includes(q));
+  });
+
+  if (!lastJob.leads.length) {
+    $('leads').innerHTML = '<div class="card">No business reached the minimum score. Try another search, or check more businesses.</div>';
+    return;
+  }
+  if (!filtered.length) {
+    $('leads').innerHTML = '<div class="card">No projects match this filter.</div>';
+    return;
+  }
+
+  $('leads').innerHTML = filtered.map(l => {
+    const saved = isSaved(l);
+    return `
+    <article class="card lead">
+      <div class="lead-top">
+        <div class="lead-id">
+          <span class="rank">#${l.rank}</span>
+          <div>
+            <h2>${esc(l.name)}${l.city ? ' · ' + esc(l.city) : ''}</h2>
+            ${contactMetaHtml(l)}
+          </div>
+        </div>
+        <span class="score-pill${l.score >= 8 ? ' high' : ''}">Score ${l.score}</span>
+      </div>
+      <div class="lead-block">
+        <div class="block-label">Why they need you</div>
+        <ul class="reasons-list">${l.reasons.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      </div>
+      <div class="lead-block">
+        <div class="block-label">Suggested opener</div>
+        <div class="opener">${esc(l.opener)}</div>
+      </div>
+      <div class="lead-actions">
+        <button type="button" class="btn-std small" data-copy="${esc(l.opener)}">Copy message</button>
+        <button type="button" class="btn-std small" data-save-lead="${l.rank}" ${saved ? 'disabled' : ''}>${saved ? 'Saved to Pipeline ✓' : 'Save to Pipeline'}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function renderLeads(job) {
+  lastJob = job;
+  const s = job.stats || {};
+  const withSite = (job.leads || []).filter(l => !!l.website).length;
+  const noSite = (job.leads || []).length - withSite;
+
+  $('summary').textContent = `Checked ${s.total ?? (job.leads || []).length} businesses, listed ${s.listed ?? (job.leads || []).length} projects`;
+  const chips = [
+    ['Checked', s.total ?? (job.leads || []).length],
+    ['Listed', s.listed ?? (job.leads || []).length],
+    ['With website', withSite],
+    ['No website', noSite],
+  ];
+  if (job.serper_requests) chips.push(['Serper requests', job.serper_requests]);
+  $('statsGrid').innerHTML = chips.map(([k, v]) => `<span class="stat"><strong>${esc(v)}</strong> ${esc(k)}</span>`).join('');
+
+  if (job.has_files !== false && job.from_history !== true) {
+    $('dlcsv').href = `/api/jobs/${job.id}/csv`;
+    $('dlhtml').href = `/api/jobs/${job.id}/html`;
+    show('dlcsv', true);
+    show('dlhtml', true);
+  } else {
+    show('dlcsv', false);
+    show('dlhtml', false);
+  }
+
+  $('cntAll').textContent = (job.leads || []).length;
+  $('cntSite').textContent = withSite;
+  $('cntNoSite').textContent = noSite;
+  activeFilter = 'all';
+  $('filterText').value = '';
+  document.querySelectorAll('#toolbar .tab').forEach(t => t.classList.toggle('active', t.dataset.filter === 'all'));
+  show('toolbar', (job.leads || []).length > 0);
+  renderLeadCards();
+  show('results');
+}
+
+// Auth wiring
+$('goRegisterBtn').addEventListener('click', () => navigate('register'));
+$('goLoginBtn').addEventListener('click', () => navigate('login'));
+
+$('regNextBtn').addEventListener('click', () => {
+  banner('authMsg', '');
+  if (!$('regCompany').value.trim()) { banner('authMsg', 'Please enter your company or freelancer name.', 'err'); return; }
+  if (!$('regEmail').reportValidity() || !$('regPassword').reportValidity()) return;
+  setRegStep(2);
+});
+$('regBackBtn').addEventListener('click', () => { banner('authMsg', ''); setRegStep(1); });
+
+document.querySelectorAll('.acct-type').forEach(b => b.addEventListener('click', () => {
+  regAccountType = b.dataset.type;
+  document.querySelectorAll('.acct-type').forEach(x => x.classList.toggle('active', x === b));
+  $('regCompanyLabel').textContent = regAccountType === 'freelancer' ? 'Freelancer / Brand name' : 'Company / Studio name';
+  $('regCompany').placeholder = regAccountType === 'freelancer' ? 'Aarav Web Studio' : 'PixelCraft Studio';
+}));
+
+document.querySelectorAll('.spec-chip').forEach(b => b.addEventListener('click', () => {
+  regSpecialty = b.dataset.spec;
+  document.querySelectorAll('.spec-chip').forEach(x => x.classList.toggle('active', x === b));
+  const preset = SPECIALTIES[regSpecialty];
+  if (preset) {
+    $('regService').value = preset.service;
+    $('regKeywords').value = preset.kw;
+  }
+}));
+
+$('regStep1').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    $('regNextBtn').click();
+  }
+});
+
+$('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  banner('authMsg', '');
+  const preset = SPECIALTIES[regSpecialty];
+  await withBusy($('regSubmitBtn'), 'Creating account…', async () => {
+    try {
+      const data = await api('/api/auth/register', 'POST', {
+        account_type: regAccountType,
+        company_name: $('regCompany').value,
+        email: $('regEmail').value,
+        password: $('regPassword').value,
+        specialty: regSpecialty,
+        service_offer: $('regService').value,
+        action_keywords: $('regKeywords').value,
+        action_label: preset ? preset.label : '',
+        default_city: $('regCity').value,
+        country: $('regCountry').value,
+      });
+      currentAccount = data.account;
+      renderAccountUI();
+      await loadPipeline();
+      navigate('dashboard');
+      toast(`Welcome, ${currentAccount.company_name}!`, 'ok');
+    } catch (err) {
+      banner('authMsg', err.message, 'err');
+    }
+  });
+});
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  banner('authMsg', '');
+  await withBusy($('loginSubmitBtn'), 'Signing in…', async () => {
+    try {
+      const data = await api('/api/auth/login', 'POST', {
+        email: $('loginEmail').value,
+        password: $('loginPassword').value,
+      });
+      currentAccount = data.account;
+      renderAccountUI();
+      await loadPipeline();
+      navigate('dashboard');
+      toast(`Signed in as ${currentAccount.company_name}`, 'ok');
+    } catch (err) {
+      banner('authMsg', err.message, 'err');
+    }
+  });
+});
+
+$('logoutBtn').addEventListener('click', async () => {
+  await api('/api/auth/logout', 'POST', {});
+  currentAccount = null;
+  savedProjects = [];
+  recentRuns = [];
+  lastJob = null;
+  show('results', false);
+  show('planBox', false);
+  navigate('login');
+});
+
+// Portal navigation
+document.querySelectorAll('.side-link').forEach(b => b.addEventListener('click', () => navigate(b.dataset.route)));
+$('quickSearchBtn').addEventListener('click', () => navigate('finder'));
+$('dashNewSearchBtn').addEventListener('click', () => navigate('finder'));
+$('dashOpenPipeBtn').addEventListener('click', () => navigate('pipeline'));
+$('dashViewHistoryBtn').addEventListener('click', () => navigate('history'));
+$('dashViewPipeBtn').addEventListener('click', () => navigate('pipeline'));
+$('histNewSearchBtn').addEventListener('click', () => navigate('finder'));
+$('applyProfileBtn').addEventListener('click', () => {
+  applyAccountDefaults();
+  toast('Loaded your profile defaults', 'ok');
+});
+window.addEventListener('popstate', () => navigate(location.pathname, false));
+
+// Settings forms
+$('profileForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  banner('profMsg', '');
+  await withBusy($('saveProfBtn'), 'Saving…', async () => {
+    try {
+      const data = await api('/api/auth/profile', 'POST', {
+        account_type: $('profType').value,
+        company_name: $('profCompany').value,
+        contact_name: $('profContact').value,
+        specialty: $('profSpecialty').value,
+        service_offer: $('profService').value,
+        action_keywords: $('profKeywords').value,
+        default_city: $('profCity').value,
+        country: $('profCountry').value,
+      });
+      currentAccount = data.account;
+      renderAccountUI();
+      banner('profMsg', 'Profile saved and applied to your search defaults.', 'ok');
+      toast('Profile updated', 'ok');
+    } catch (err) {
+      banner('profMsg', err.message, 'err');
+    }
+  });
+});
+
+$('passwordForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  banner('pwdMsg', '');
+  await withBusy($('savePwdBtn'), 'Updating…', async () => {
+    try {
+      await api('/api/auth/password', 'POST', {
+        current_password: $('curPwd').value,
+        new_password: $('newPwd').value,
+      });
+      $('curPwd').value = '';
+      $('newPwd').value = '';
+      banner('pwdMsg', 'Password updated successfully.', 'ok');
+      toast('Password updated', 'ok');
+    } catch (err) {
+      banner('pwdMsg', err.message, 'err');
+    }
+  });
+});
+
+$('deleteAccountForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  banner('delMsg', '');
+  try {
+    await api('/api/auth/account', 'DELETE', {password: $('delPwd').value});
+    $('delPwd').value = '';
+    currentAccount = null;
+    savedProjects = [];
+    recentRuns = [];
+    lastJob = null;
+    navigate('login');
+  } catch (err) {
+    banner('delMsg', err.message, 'err');
+  }
+});
+
+// Delegated interactions
+document.addEventListener('click', async e => {
+  const chip = e.target.closest('button[data-example]');
+  if (chip) {
+    $('prompt').value = chip.dataset.example || '';
+    $('service').value = chip.dataset.service || '';
+    $('action_keywords').value = chip.dataset.kw || '';
+    return;
+  }
+  const tab = e.target.closest('#toolbar button[data-filter]');
+  if (tab) {
+    activeFilter = tab.dataset.filter;
+    document.querySelectorAll('#toolbar .tab').forEach(t => t.classList.toggle('active', t === tab));
+    renderLeadCards();
+    return;
+  }
+  const ptab = e.target.closest('#pipeStatusTabs button[data-pstatus]');
+  if (ptab) {
+    pipeFilter = ptab.dataset.pstatus;
+    document.querySelectorAll('#pipeStatusTabs .tab').forEach(t => t.classList.toggle('active', t === ptab));
+    renderPipelineList();
+    return;
+  }
+  const copyBtn = e.target.closest('button[data-copy]');
+  if (copyBtn) {
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.copy);
+      copyBtn.textContent = 'Copied!';
+      toast('Opener copied to clipboard', 'ok');
+    } catch {
+      copyBtn.textContent = 'Press Ctrl+C from box above';
+    }
+    setTimeout(() => copyBtn.textContent = 'Copy message', 1800);
+    return;
+  }
+  const goRouteBtn = e.target.closest('button[data-go-route]');
+  if (goRouteBtn) {
+    navigate(goRouteBtn.dataset.goRoute);
+    return;
+  }
+  const saveLeadBtn = e.target.closest('button[data-save-lead]');
+  if (saveLeadBtn && lastJob) {
+    const rank = Number(saveLeadBtn.dataset.saveLead);
+    const lead = (lastJob.leads || []).find(l => l.rank === rank);
+    if (!lead) return;
+    try {
+      const data = await api('/api/projects', 'POST', {...lead, job_id: lastJob.id});
+      if (!savedProjects.some(p => p.id === data.project.id)) savedProjects.unshift(data.project);
+      $('pipeCount').textContent = savedProjects.length;
+      saveLeadBtn.textContent = 'Saved to Pipeline ✓';
+      saveLeadBtn.disabled = true;
+      toast(`Saved ${lead.name} to pipeline`, 'ok');
+    } catch (err) {
+      toast(err.message, 'err');
+    }
+    return;
+  }
+  const noteBtn = e.target.closest('button[data-save-note]');
+  if (noteBtn) {
+    const id = noteBtn.dataset.saveNote;
+    const noteInput = document.querySelector(`input[data-note-id="${id}"]`);
+    await withBusy(noteBtn, 'Saving…', async () => {
+      try {
+        const data = await api(`/api/projects/${id}`, 'POST', {notes: noteInput ? noteInput.value : ''});
+        savedProjects = savedProjects.map(p => p.id === id ? data.project : p);
+        toast('Note saved', 'ok');
+      } catch (err) { toast(err.message, 'err'); }
+    });
+    return;
+  }
+  const delBtn = e.target.closest('button[data-del-proj]');
+  if (delBtn) {
+    if (delBtn.dataset.confirm !== '1') {
+      delBtn.dataset.confirm = '1';
+      delBtn.classList.remove('ghost');
+      delBtn.classList.add('danger-ghost');
+      delBtn.textContent = 'Confirm remove?';
+      setTimeout(() => {
+        if (delBtn.isConnected && delBtn.dataset.confirm === '1') {
+          delBtn.dataset.confirm = '';
+          delBtn.classList.add('ghost');
+          delBtn.classList.remove('danger-ghost');
+          delBtn.textContent = 'Remove';
+        }
+      }, 3000);
+      return;
+    }
+    const id = delBtn.dataset.delProj;
+    try {
+      await api(`/api/projects/${id}`, 'DELETE');
+      savedProjects = savedProjects.filter(p => p.id !== id);
+      $('pipeCount').textContent = savedProjects.length;
+      renderPipelineList();
+      toast('Project removed from pipeline', 'ok');
+    } catch (err) { toast(err.message, 'err'); }
+    return;
+  }
+  const openRunBtn = e.target.closest('button[data-open-run]');
+  if (openRunBtn) {
+    try {
+      const run = await api('/api/runs/' + openRunBtn.dataset.openRun);
+      run.from_history = true;
+      $('prompt').value = run.prompt || '';
+      navigate('finder');
+      if (run.plan) renderPlan(run.plan);
+      renderLeads(run);
+      $('results').scrollIntoView({behavior: 'smooth', block: 'start'});
+    } catch (err) { toast(err.message, 'err'); }
+  }
+});
+
+document.addEventListener('change', async e => {
+  const sel = e.target.closest('select[data-status-id]');
+  if (!sel) return;
+  const id = sel.dataset.statusId;
+  try {
+    const data = await api(`/api/projects/${id}`, 'POST', {status: sel.value});
+    savedProjects = savedProjects.map(p => p.id === id ? data.project : p);
+    renderPipelineList();
+    toast(`Moved to ${sel.value}`, 'ok');
+  } catch (err) { toast(err.message, 'err'); }
+});
+
+$('filterText').addEventListener('input', renderLeadCards);
+$('pipeSearch').addEventListener('input', renderPipelineList);
+
+$('planBtn').addEventListener('click', async () => {
+  banner('msg', '');
+  show('results', false);
+  await withBusy($('planBtn'), 'Planning…', async () => {
+    try {
+      renderPlan(await api('/api/plan', 'POST', params()));
+      $('planBox').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    } catch (e) {
+      banner('msg', e.message, 'err');
+    }
+  });
+});
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  banner('msg', '');
+  show('results', false);
+  show('planBox', false);
+  $('runBtn').disabled = true;
+  show('progress');
+  $('stage').textContent = 'Starting…';
+  $('stageMsg').textContent = '';
+  $('barfill').style.width = '5%';
+  $('pctLabel').textContent = '5%';
+  try {
+    const {id} = await api('/api/run', 'POST', params());
+    poll(id);
+  } catch (err) {
+    finish();
+    banner('msg', err.message, 'err');
+  }
+});
+
+function finish() {
+  clearInterval(timer);
+  $('runBtn').disabled = false;
+  show('progress', false);
+}
+
+function poll(id) {
+  clearInterval(timer);
+  timer = setInterval(async () => {
+    try {
+      const job = await api('/api/jobs/' + id);
+      if (job.plan) renderPlan(job.plan);
+      const pct = Math.round(
+        job.stage === 'checking' && job.total ? 20 + 75 * job.done / job.total
+        : {planning: 8, searching: 15, exporting: 96}[job.stage] || 5
+      );
+      $('barfill').style.width = pct + '%';
+      $('pctLabel').textContent = pct + '%';
+      $('stage').textContent = {planning: 'Planning', searching: 'Searching', checking: 'Checking websites', exporting: 'Finishing'}[job.stage] || 'Working…';
+      $('stageMsg').textContent = job.message || '';
+      if (job.stage === 'done') {
+        finish();
+        renderLeads(job);
+        loadPipeline();
+        toast(`Found ${(job.leads || []).length} client projects`, 'ok');
+        $('results').scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      if (job.stage === 'error') { finish(); banner('msg', job.message, 'err'); }
+    } catch {
+      finish();
+      banner('msg', 'Lost connection to the app. Is it still running?', 'err');
+    }
+  }, 1000);
+}
+
+async function init() {
+  const [health, me] = await Promise.all([api('/api/health'), api('/api/auth/me')]);
+  $('maxlimit').textContent = health.max_limit;
+  $('limit').max = health.max_limit;
+  $('top').max = health.max_limit;
+
+  const sp = $('serperPill');
+  sp.className = 'pill ' + (health.serper_key ? 'ok' : 'warn');
+  sp.innerHTML = `<span class="dot"></span>Serper ${health.serper_key ? 'ready' : 'missing'}`;
+
+  llmAvailable = !!health.llm;
+  const lp = $('llmPill');
+  lp.className = 'pill ' + (llmAvailable ? 'ok' : 'warn');
+  lp.innerHTML = `<span class="dot"></span>Gemini AI ${llmAvailable ? 'active' : 'off'}`;
+  show('llmToggleWrap', llmAvailable);
+
+  if (!health.serper_key) {
+    banner('setup', 'SERPER_API_KEY is not set. Add it to your .env file and restart the app, then Find leads will work.', 'warn');
+  }
+  if (!llmAvailable) {
+    banner('aiNotice', 'Gemini AI is off (GEMINI_API_KEY is empty in .env). Sales Saathi still works using your typed inputs and template openers.', '');
+  }
+
+  currentAccount = me.account || null;
+  if (currentAccount) {
+    renderAccountUI();
+    await loadPipeline();
+    navigate(location.pathname, false);
+  } else {
+    const startRoute = (location.pathname === '/' || location.pathname === '/index.html') && health.accounts === 0
+      ? 'register'
+      : location.pathname;
+    navigate(startRoute, false);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
