@@ -223,7 +223,7 @@ export default function SettingsPage({
   return (
     <div className="animate-enter space-y-5">
       {/* Workspace Header Card + Horizontal Navigation Tabs */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <section className="surface-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-base font-extrabold text-white shadow-md shadow-indigo-500/20">

@@ -124,8 +124,8 @@ export function AiAutomationHero({
   return (
     <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0e1326] via-[#1f194e] to-[#3f1464] p-6 text-white shadow-2xl shadow-indigo-950/25 sm:p-7">
       <div className="agency-hero-grid pointer-events-none absolute inset-0 opacity-35" />
-      <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-pink-500/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-indigo-500/30 blur-3xl" />
+      <div className="orb-drift pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-pink-500/25 blur-3xl" />
+      <div className="orb-drift pointer-events-none absolute -bottom-24 left-1/4 h-64 w-64 rounded-full bg-indigo-500/30 blur-3xl [animation-delay:-4s]" />
 
       <div className="relative z-10 grid gap-6 xl:grid-cols-[1.12fr_1.18fr] xl:items-stretch">
         {/* Left: Executive Agency Hero + Quick Launcher */}
@@ -144,7 +144,7 @@ export function AiAutomationHero({
 
             <h2 className="mt-3.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl sm:leading-[1.15]">
               Turn cold local businesses into{" "}
-              <span className="bg-gradient-to-r from-amber-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">
+              <span className="gradient-text-flow bg-gradient-to-r from-amber-300 via-pink-300 to-cyan-300 bg-clip-text text-transparent">
                 booked agency retainers
               </span>{" "}
               on autopilot.
@@ -186,9 +186,9 @@ export function AiAutomationHero({
               <div className="mt-1 text-xl font-extrabold text-white">
                 {savedCount}/{goal}
               </div>
-              <div className="mt-1 h-1 overflow-hidden rounded-full bg-white/15">
+              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/15">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400"
+                  className="progress-shimmer h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400"
                   style={{ width: `${Math.max(6, goalPct)}%` }}
                 />
               </div>
@@ -237,7 +237,7 @@ export function AiAutomationHero({
           <div>
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                <span className="radar-ping flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
                 <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-100">
                   How AI Automates Your Agency Growth
                 </span>

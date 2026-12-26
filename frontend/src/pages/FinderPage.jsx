@@ -617,10 +617,38 @@ export default function FinderPage({
         </section>
       )}
 
-      {running && <LogoLoader variant="scan" progress={progress} />}
+      {running && (
+        <div className="space-y-4">
+          <LogoLoader variant="scan" progress={progress} />
+          <div className="grid gap-4 xl:grid-cols-2">
+            {[0, 1].map((sk) => (
+              <div
+                key={sk}
+                className="surface-card animate-pulse p-5"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="h-8 w-8 rounded-lg bg-slate-200 dark:bg-zinc-800" />
+                    <div className="space-y-1.5">
+                      <div className="h-4 w-40 rounded bg-slate-200 dark:bg-zinc-800" />
+                      <div className="h-3 w-24 rounded bg-slate-100 dark:bg-zinc-800/70" />
+                    </div>
+                  </div>
+                  <div className="h-6 w-20 rounded-full bg-slate-200 dark:bg-zinc-800" />
+                </div>
+                <div className="mt-4 flex gap-2">
+                  <div className="h-5 w-28 rounded-md bg-slate-100 dark:bg-zinc-800/70" />
+                  <div className="h-5 w-32 rounded-md bg-slate-100 dark:bg-zinc-800/70" />
+                </div>
+                <div className="mt-4 h-16 rounded-xl bg-slate-100 dark:bg-zinc-800/60" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {activeJob && (
-        <section ref={resultsRef} className="space-y-4">
+        <section ref={resultsRef} className="animate-tab space-y-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2">
@@ -821,12 +849,12 @@ export default function FinderPage({
         </section>
       )}
       {inspectLead && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-sm" onClick={() => setInspectLead(null)}>
+        <div className="animate-backdrop fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-sm" onClick={() => setInspectLead(null)}>
           <aside
             role="dialog"
             aria-modal="true"
             aria-label="Inspect prospect"
-            className="h-full w-full max-w-lg overflow-y-auto border-l border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
+            className="animate-drawer-right h-full w-full max-w-lg overflow-y-auto border-l border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-800 dark:bg-[#0c111e]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-zinc-800">

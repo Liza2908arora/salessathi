@@ -12,7 +12,6 @@ import FinderPage from "./pages/FinderPage";
 import GrowthPage from "./pages/GrowthPage";
 import HistoryPage from "./pages/HistoryPage";
 import LandingPage from "./pages/LandingPage";
-import LegalPage from "./pages/LegalPage";
 import OnboardingPage from "./pages/OnboardingPage";
 import PipelinePage from "./pages/PipelinePage";
 import PublicAuditPage from "./pages/PublicAuditPage";
@@ -27,7 +26,6 @@ const TITLES = {
   settings: "War-Room Settings",
   onboarding: "War-Room Setup",
 };
-const LEGAL_ROUTES = new Set(["terms", "privacy", "refund"]);
 
 export default function App() {
   const publicAuditMatch = window.location.pathname.match(/^\/audit\/([^/]+)\/?$/);
@@ -87,14 +85,6 @@ export default function App() {
   const navigate = useCallback(
     (nextRoute, push = true) => {
       const clean = String(nextRoute || "").replace(/^\/+/, "");
-      if (LEGAL_ROUTES.has(clean)) {
-        if (push && window.location.pathname !== `/${clean}`) {
-          window.history.pushState(null, "", `/${clean}`);
-        }
-        setRoute(clean);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
       if (!account) {
         const authTarget = clean === "register" ? "register" : clean === "login" ? "login" : "landing";
         const urlPath = authTarget === "landing" ? "/" : `/${authTarget}`;
@@ -127,19 +117,14 @@ export default function App() {
         const path = window.location.pathname.replace(/^\/+/, "");
         if (acct) {
           await refreshWorkspaceData("30d");
-          const target = LEGAL_ROUTES.has(path) ? path : path === "landing" ? "landing" : TITLES[path] ? path : "dashboard";
+          const target = path === "landing" ? "landing" : TITLES[path] ? path : "dashboard";
           if (window.location.pathname !== `/${target}`) {
             window.history.replaceState(null, "", `/${target}`);
           }
           setRoute(target);
         } else {
-          const authTarget = LEGAL_ROUTES.has(path)
-            ? path
-            : path === "register"
-              ? "register"
-              : path === "login"
-                ? "login"
-                : "landing";
+          const authTarget =
+            path === "register" ? "register" : path === "login" ? "login" : "landing";
           const urlPath = authTarget === "landing" ? "/" : `/${authTarget}`;
           if (window.location.pathname !== urlPath) {
             window.history.replaceState(null, "", urlPath);
@@ -393,23 +378,6 @@ export default function App() {
     return <LogoLoader variant="splash" />;
   }
 
-  if (LEGAL_ROUTES.has(route)) {
-    return (
-      <>
-        <LegalPage
-          doc={route}
-          account={account}
-          theme={theme}
-          onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-          onSelectDoc={(doc) => navigate(doc)}
-          onBackHome={() => navigate("landing")}
-          onOpenDashboard={() => navigate("dashboard")}
-        />
-        <ToastStack toasts={toasts} />
-      </>
-    );
-  }
-
   if (!account) {
     if (route === "landing") {
       return (
@@ -418,8 +386,6 @@ export default function App() {
             theme={theme}
             onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
             onNavigateAuth={(m) => navigate(m)}
-            onNavigateLegal={(doc) => navigate(doc)}
-            onNavigateWorkspace={(r) => navigate(r)}
             onStartDemoSearch={(promptText) => {
               if (promptText) setPendingDemoPrompt(promptText);
               navigate("register");
@@ -454,8 +420,6 @@ export default function App() {
           onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
           onNavigateAuth={(m) => navigate(m)}
           onOpenDashboard={() => navigate("dashboard")}
-          onNavigateLegal={(doc) => navigate(doc)}
-          onNavigateWorkspace={(r) => navigate(r)}
           onStartDemoSearch={(promptText) => {
             if (account) {
               if (promptText) setActiveJob({ prompt: promptText, leads: [], stats: {} });
@@ -509,26 +473,15 @@ export default function App() {
       />
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 lg:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileNav(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
-          >
-            <Menu className="h-4 w-4" />
-            Menu
-          </button>
-          <span className="text-sm font-extrabold text-slate-900 dark:text-white">
-            {TITLES[route] || "Sales War-Room"}
-          </span>
-        </div>
-
         {health && !health.serper_key && (
-          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/60 dark:text-amber-300">
-            SERPER_API_KEY is not set. Add it to your .env file and restart leadsignal-web to run live searches.
+          <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/90 px-4 py-3 text-xs font-medium text-amber-900 shadow-sm dark:border-amber-500/30 dark:bg-amber-950/60 dark:text-amber-300">
+            <span>
+              <strong>Action needed:</strong> <code>SERPER_API_KEY</code> is not set. Add it to your <code>.env</code> file and restart <code>leadsignal-web</code> to run live searches.
+            </span>
           </div>
         )}
 
+        <div key={route} className="animate-tab">
           {route === "dashboard" && (
             <DashboardPage
               account={account}
@@ -629,7 +582,62 @@ export default function App() {
               onToast={addToast}
             />
           )}
-        </main>
+        </div>
+      </main>
+
+      <footer className="relative overflow-hidden border-t border-slate-200/80 bg-white/85 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#090d16]/90">
+        <div className="top-flow-bar h-[2px] w-full opacity-90" />
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-zinc-400">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-slate-50/90 px-2.5 py-1 text-[11px] font-semibold text-slate-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+              <span className={`h-2 w-2 rounded-full ${liveStatus === "live" ? "radar-ping bg-emerald-500" : "bg-amber-500"}`} />
+              Marketing &amp; Sales War-Room
+              <span className="inline-flex h-3 items-end gap-0.5" aria-hidden="true">
+                {[45, 75, 55, 100].map((h, i) => (
+                  <span
+                    key={i}
+                    className="revenue-bar w-0.5 rounded-full bg-gradient-to-t from-indigo-500 to-pink-500"
+                    style={{ height: `${h}%`, animationDelay: `${i * 0.16}s` }}
+                  />
+                ))}
+              </span>
+            </span>
+            <span className="hidden text-[11px] text-slate-400 sm:inline">{TITLES[route] || "Workspace"}</span>
+          </div>
+
+          <nav className="flex flex-wrap items-center justify-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/80 p-1 text-[11px] dark:border-zinc-800 dark:bg-zinc-900/80" aria-label="Footer navigation">
+            {[
+              ["dashboard", "War-Room"],
+              ["finder", "Lead Radar"],
+              ["pipeline", "Pipeline"],
+              ["growth", "Growth & Ads"],
+              ["settings", "Settings"],
+            ].map(([r, label]) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => navigate(r)}
+                className={`rounded-full px-2.5 py-1 font-semibold transition ${
+                  route === r
+                    ? "bg-white text-indigo-600 shadow-sm dark:bg-zinc-800 dark:text-indigo-400"
+                    : "text-slate-600 hover:text-slate-950 dark:text-zinc-400 dark:hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setPaletteOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+          >
+            <Command className="h-3 w-3 text-indigo-500" /> Quick Jump
+            <kbd className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] dark:bg-zinc-800">Ctrl+K</kbd>
+          </button>
+        </div>
+      </footer>
 
       <CommandPalette
         open={paletteOpen}

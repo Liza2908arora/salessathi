@@ -563,18 +563,21 @@ export default function PipelinePage({
                     e.preventDefault();
                     handleDropOnStage(st.key);
                   }}
-                  className={`flex min-h-[340px] flex-col rounded-2xl border p-3 transition ${
+                  className={`flex min-h-[340px] flex-col rounded-2xl border p-3 transition-all duration-200 ${
                     isDropTarget
-                      ? "border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-500/20 dark:border-indigo-400 dark:bg-indigo-950/30"
+                      ? "scale-[1.01] border-indigo-500 bg-indigo-50/80 shadow-lg ring-2 ring-indigo-500/25 dark:border-indigo-400 dark:bg-indigo-950/35"
                       : "border-slate-200/90 bg-slate-50/70 dark:border-zinc-800 dark:bg-zinc-900/50"
                   }`}
                 >
                   <div className="mb-3 flex items-center justify-between gap-2 px-1">
                     <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: st.color }} />
+                      <span
+                        className={`h-2.5 w-2.5 rounded-full ${st.key === "won" ? "radar-ping" : ""}`}
+                        style={{ backgroundColor: st.color }}
+                      />
                       <span className="text-xs font-extrabold text-slate-900 dark:text-white">{st.label}</span>
                     </div>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-slate-600 shadow-sm dark:bg-zinc-800 dark:text-zinc-300">
+                    <span className="tabular-nums rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-slate-600 shadow-sm dark:bg-zinc-800 dark:text-zinc-300">
                       {colItems.length}
                     </span>
                   </div>
@@ -735,12 +738,12 @@ export default function PipelinePage({
       )}
 
       {detailsLead && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/40 backdrop-blur-sm" onClick={() => setDetailsLead(null)}>
+        <div className="animate-backdrop fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-sm" onClick={() => setDetailsLead(null)}>
           <aside
             role="dialog"
             aria-modal="true"
             aria-labelledby="lead-details-title"
-            className="h-full w-full max-w-lg overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 sm:p-7"
+            className="animate-drawer-right h-full w-full max-w-lg overflow-y-auto border-l border-slate-200 bg-white p-5 shadow-2xl dark:border-zinc-800 dark:bg-[#0c111e] sm:p-7"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -892,12 +895,12 @@ export default function PipelinePage({
       )}
       {addOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm"
+          className="animate-backdrop fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 backdrop-blur-sm"
           onClick={() => setAddOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-enter w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-700 dark:bg-zinc-900"
+            className="animate-enter w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-zinc-700 dark:bg-[#0c111e]"
           >
             <h3 className="text-lg font-extrabold text-slate-950 dark:text-white">Add Lead to Pipeline</h3>
             <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">

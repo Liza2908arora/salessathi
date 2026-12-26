@@ -210,7 +210,7 @@ def test_change_password_and_delete_account(portal_app):
 
 
 def test_portal_spa_routes_serve_html(portal_app):
-    for route in ("/", "/landing", "/login", "/register", "/onboarding", "/dashboard", "/finder", "/pipeline", "/growth", "/history", "/settings", "/terms", "/privacy", "/refund"):
+    for route in ("/", "/landing", "/login", "/register", "/onboarding", "/dashboard", "/finder", "/pipeline", "/growth", "/history", "/settings"):
         resp = requests.get(portal_app + route)
         assert resp.status_code == 200
         assert "Sales Saathi" in resp.text and 'id="root"' in resp.text

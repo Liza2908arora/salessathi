@@ -4,8 +4,11 @@ import {
   BadgeCheck,
   Check,
   ChevronDown,
+  Clock,
+  Crown,
   Eye,
   FileCheck2,
+  Flame,
   Globe,
   Megaphone,
   MessageCircle,
@@ -17,14 +20,22 @@ import {
   Sparkles,
   Sun,
   TrendingUp,
+  Zap,
 } from "lucide-react";
+import BackgroundMotionCanvas from "../components/BackgroundMotionCanvas";
 import BrandLogo from "../components/BrandLogo";
+import MarketingSalesEngine from "../components/MarketingSalesEngine";
+import SignalRadarShowcase from "../components/SignalRadarShowcase";
 
 const PLANS = [
   {
+    id: "starter",
     name: "Starter Server",
-    price: "$29",
+    priceMonthly: 29,
+    credits: 250,
+    seats: "2 seats",
     badge: "Solo Sellers",
+    icon: Zap,
     desc: "Cover your lead engine costs and run consistent local prospecting.",
     features: [
       "250 monthly lead discovery credits",
@@ -34,10 +45,14 @@ const PLANS = [
     ],
   },
   {
+    id: "growth",
     name: "Growth Pro",
-    price: "$79",
+    priceMonthly: 79,
+    credits: 1200,
+    seats: "5 seats",
     badge: "Most Popular",
     featured: true,
+    icon: Flame,
     desc: "Built for active small agencies closing high-intent local retainers.",
     features: [
       "1,200 monthly lead discovery credits",
@@ -47,9 +62,13 @@ const PLANS = [
     ],
   },
   {
+    id: "agency",
     name: "Agency Scale",
-    price: "$199",
+    priceMonthly: 199,
+    credits: 5000,
+    seats: "20 seats",
     badge: "High Volume",
+    icon: Crown,
     desc: "Multi-city agency outbound with full reporting and team seats.",
     features: [
       "5,000 monthly lead discovery credits",
@@ -63,20 +82,27 @@ const PLANS = [
 const ADDONS = [
   {
     name: "Growth Strategy Blueprint",
-    price: "$299",
+    priceUsd: 299,
     unit: "one-time",
+    turnaround: "3–5 business days",
+    badge: "Positioning & Scripts",
     desc: "Custom ICP positioning, tuned War-Room buying signals, and a 3-step cold outreach script pack.",
   },
   {
     name: "Paid Ads & Campaign Launch Pack",
-    price: "$599",
+    priceUsd: 599,
     unit: "one-time",
+    turnaround: "5–7 business days",
+    badge: "Most Booked",
+    featured: true,
     desc: "Done-for-you Meta & Google Search ad copy, audience geo-targeting, and landing page conversion audit.",
   },
   {
     name: "Done-For-You Growth Retainer",
-    price: "$1,299",
+    priceUsd: 1299,
     unit: "/month",
+    turnaround: "Weekly optimization",
+    badge: "Full Hands-Free",
     desc: "Our team launches, tests, and optimizes your weekly ad campaigns and outbound funnel hands-free.",
   },
 ];
@@ -102,13 +128,25 @@ export default function LandingPage({
   onToggleTheme,
   onNavigateAuth,
   onOpenDashboard,
-  onNavigateLegal,
-  onNavigateWorkspace,
   onStartDemoSearch,
 }) {
   const [demoPrompt, setDemoPrompt] = useState("dental clinics in Mumbai");
   const [activeFlow, setActiveFlow] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
+  const [billing, setBilling] = useState("monthly");
+  const [currency, setCurrency] = useState("USD"); // "USD" | "INR"
+  const [planVolume, setPlanVolume] = useState(1200);
+  const [showCompare, setShowCompare] = useState(false);
+  const [roiLeads, setRoiLeads] = useState(250);
+  const [roiRetainer, setRoiRetainer] = useState(800);
+
+  const recommendedPlanId = planVolume <= 250 ? "starter" : planVolume <= 1200 ? "growth" : "agency";
+  const formatPrice = (usd) =>
+    currency === "INR" ? `₹${(usd * 85).toLocaleString("en-IN")}` : `$${usd.toLocaleString()}`;
+
+  const roiHoursSaved = Math.round((roiLeads * 6) / 60);
+  const roiDeals = Math.max(1, Math.round(roiLeads * 0.02));
+  const roiRevenue = roiDeals * roiRetainer;
 
   const flowSteps = [
     {
@@ -221,16 +259,20 @@ export default function LandingPage({
       </header>
 
       {/* Editorial SaaS Hero + Full-Width Product Preview Window */}
-      <section className="relative overflow-hidden border-b border-slate-200/70 bg-[radial-gradient(1000px_500px_at_50%_-120px,rgba(79,70,229,0.10),transparent_70%)] px-4 pt-14 pb-16 sm:px-6 lg:px-8 lg:pt-20 lg:pb-24 dark:border-zinc-800/80 dark:bg-[radial-gradient(1000px_500px_at_50%_-120px,rgba(99,102,241,0.18),transparent_70%)]">
-        <div className="mx-auto max-w-4xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-semibold text-slate-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-            <Sparkles className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
-            AI Client-Acquisition Platform for Agencies &amp; Freelancers
-          </span>
+      <section className="relative overflow-hidden border-b border-slate-200/70 bg-[radial-gradient(1000px_500px_at_50%_-120px,rgba(79,70,229,0.12),transparent_70%)] px-4 pt-14 pb-16 sm:px-6 lg:px-8 lg:pt-20 lg:pb-24 dark:border-zinc-800/80 dark:bg-[radial-gradient(1000px_500px_at_50%_-120px,rgba(99,102,241,0.20),transparent_70%)]">
+        {/* Moving Background Layer: Panning Grid + Aurora Wave + Light Beams + Signal Constellation */}
+        <div className="landing-moving-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_88%)]" />
+        <div className="landing-aurora pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[780px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/20 via-violet-500/15 to-pink-500/20 blur-3xl dark:from-indigo-500/25 dark:via-violet-500/20 dark:to-pink-500/20" />
+        <div className="landing-beam pointer-events-none absolute top-16 left-0 h-24 w-[420px] rounded-full bg-gradient-to-r from-transparent via-indigo-400/25 to-transparent blur-2xl dark:via-indigo-400/20" />
+        <div className="landing-beam pointer-events-none absolute top-56 left-0 h-20 w-[360px] rounded-full bg-gradient-to-r from-transparent via-pink-400/20 to-transparent blur-2xl [animation-delay:-4.5s]" />
+        <div className="orb-drift pointer-events-none absolute -top-16 left-[10%] h-64 w-64 rounded-full bg-indigo-400/20 blur-3xl dark:bg-indigo-500/20" />
+        <div className="orb-drift pointer-events-none absolute top-28 right-[8%] h-72 w-72 rounded-full bg-pink-400/20 blur-3xl [animation-delay:-4s] dark:bg-pink-500/15" />
+        <BackgroundMotionCanvas theme={theme} />
 
-          <h1 className="mt-6 text-4xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-6xl sm:leading-[1.06] dark:text-white">
+        <div className="animate-enter relative z-10 mx-auto max-w-4xl text-center">
+          <h1 className="mt-2 text-4xl font-extrabold tracking-[-0.03em] text-slate-950 sm:text-6xl sm:leading-[1.06] dark:text-white">
             Find local businesses ready to buy.{" "}
-            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 bg-clip-text text-transparent">
+            <span className="gradient-text-flow bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 bg-clip-text text-transparent">
               Close them in one War-Room.
             </span>
           </h1>
@@ -262,7 +304,29 @@ export default function LandingPage({
             </button>
           </form>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500 dark:text-zinc-400">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+            <span className="text-[11px] font-semibold text-slate-400">Try:</span>
+            {[
+              "dental clinics in Mumbai",
+              "architects in Pune",
+              "bakeries in Indore",
+            ].map((chip) => (
+              <button
+                key={chip}
+                type="button"
+                onClick={() => setDemoPrompt(chip)}
+                className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition ${
+                  demoPrompt.toLowerCase() === chip.toLowerCase()
+                    ? "border-indigo-300 bg-indigo-50 text-indigo-700 dark:border-indigo-500/40 dark:bg-indigo-500/15 dark:text-indigo-300"
+                    : "border-slate-200 bg-white/80 text-slate-600 hover:border-indigo-200 hover:text-slate-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                }`}
+              >
+                {chip}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-500 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1.5">
               <BadgeCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" /> 1-sentence AI search
             </span>
@@ -275,139 +339,69 @@ export default function LandingPage({
           </div>
         </div>
 
-        {/* Clean Browser Window Product Showcase (Linear / Vercel / Clay style) */}
-        <div className="mx-auto mt-12 max-w-6xl overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/10 dark:border-zinc-800 dark:bg-[#0c101b]">
-          {/* Mock Window Chrome */}
-          <div className="flex items-center justify-between border-b border-slate-200/80 bg-slate-50/90 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/90">
-            <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-zinc-700" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-zinc-700" />
-            </div>
-            <div className="rounded-lg border border-slate-200 bg-white px-4 py-1 text-[11px] font-medium text-slate-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400">
-              app.saleswarroom.io/dashboard
-            </div>
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" /> Live
-            </span>
-          </div>
+        <SignalRadarShowcase onLaunchSearch={(p) => onStartDemoSearch?.(p)} />
+      </section>
 
-          {/* Mock Top-Nav Inside Frame */}
-          <div className="border-b border-slate-100 px-6 py-3 dark:border-zinc-800/80">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3 text-xs font-semibold">
-                <span className="rounded-lg bg-slate-900 px-2.5 py-1 text-white dark:bg-white dark:text-slate-950">
-                  War-Room
-                </span>
-                <span className="text-slate-500 dark:text-zinc-400">Lead Radar</span>
-                <span className="text-slate-500 dark:text-zinc-400">Pipeline (14)</span>
-                <span className="text-slate-500 dark:text-zinc-400">Growth &amp; Ads</span>
-              </div>
-              <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                1,140 credits remaining
-              </span>
-            </div>
-          </div>
-
-          {/* Mock Live Prospect Cards */}
-          <div className="grid gap-5 p-6 lg:grid-cols-[1.2fr_1fr]">
-            <div className="space-y-3">
+      {/* Continuous Moving Live Signal Marquee Ticker */}
+      <section className="marquee-group overflow-hidden border-b border-slate-200/70 bg-slate-50/80 py-4 dark:border-zinc-800/80 dark:bg-zinc-950/60">
+        <div className="animate-marquee items-center gap-4">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex shrink-0 items-center gap-4 pr-4" aria-hidden={dup === 1}>
               {[
-                {
-                  name: "Bright Smile Dental",
-                  city: "Pune",
-                  score: 9,
-                  signals: ["No online booking found", "Missing mobile viewport"],
-                  views: "Audit viewed 3x",
-                },
-                {
-                  name: "Vogue Aesthetics Clinic",
-                  city: "Mumbai",
-                  score: 8,
-                  signals: ["Not HTTPS (Not Secure)", "No contact form"],
-                  views: "Audit ready",
-                },
-              ].map((lead) => (
+                { name: "Bright Smile Dental · Pune", tag: "Score 9/10 · Missing Online Booking", tone: "bg-orange-100 text-orange-700 dark:bg-orange-500/20 dark:text-orange-300" },
+                { name: "Meta + Google Ad Pack · Mumbai", tag: "3 Ad Hooks Live · +42% Reply Lift", tone: "bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-300" },
+                { name: "Urban Bakehouse · Indore", tag: "Score 9/10 · No Online Ordering", tone: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" },
+                { name: "Vogue Aesthetics · Delhi", tag: "Audit Viewed 4x · Retainer Won $", tone: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300" },
+                { name: "Vertex Architects · Bengaluru", tag: "WhatsApp Pitch + Geo-Fenced Ads", tone: "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300" },
+              ].map((item) => (
                 <div
-                  key={lead.name}
-                  className="rounded-2xl border border-slate-200/90 bg-slate-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/60"
+                  key={`${dup}-${item.name}`}
+                  className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/90 bg-white px-3.5 py-1.5 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <div className="text-sm font-extrabold text-slate-900 dark:text-white">
-                        {lead.name} <span className="font-medium text-slate-500">· {lead.city}</span>
-                      </div>
-                      <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {lead.signals.map((s) => (
-                          <span
-                            key={s}
-                            className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
-                          >
-                            {s}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                        <Eye className="h-3 w-3" /> {lead.views}
-                      </span>
-                      <span className="rounded-full bg-orange-100 px-2.5 py-1 text-[11px] font-extrabold text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
-                        Score {lead.score}
-                      </span>
-                    </div>
-                  </div>
+                  <span className="radar-ping h-2 w-2 rounded-full bg-indigo-500" />
+                  <span className="font-bold text-slate-900 dark:text-white">{item.name}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${item.tone}`}>
+                    {item.tag}
+                  </span>
                 </div>
               ))}
             </div>
-
-            <div className="flex flex-col justify-between rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/80 via-white to-violet-50/60 p-5 dark:border-indigo-500/25 dark:from-indigo-950/40 dark:via-zinc-900 dark:to-violet-950/20">
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                    Fact-Checked AI Opener
-                  </span>
-                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-                    WhatsApp + Email Ready
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-zinc-200">
-                  &ldquo;Hi Bright Smile Dental team, I was reviewing dental clinics in Pune and noticed visitors on
-                  mobile can&apos;t book an appointment online yet. I put together a 1-page audit showing two quick fixes
-                  — happy to share?&rdquo;
-                </p>
-              </div>
-              <div className="mt-4 flex items-center justify-between border-t border-indigo-100 pt-3 text-xs font-semibold text-indigo-700 dark:border-indigo-500/20 dark:text-indigo-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <FileCheck2 className="h-4 w-4" /> Branded Audit Link Attached
-                </span>
-                <span>0.4s generated</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Audience Strip */}
-      <section className="border-b border-slate-200/70 bg-slate-50/60 py-6 dark:border-zinc-800/80 dark:bg-zinc-950/50">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-2 px-4 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-zinc-500">
-          <span>Web Design Studios</span>
-          <span>Local SEO Agencies</span>
-          <span>Performance Marketers</span>
-          <span>Automation Consultants</span>
-          <span>Solo Freelancers</span>
+          ))}
         </div>
       </section>
 
       {/* Interactive 4-Step Workflow */}
       <section id="workflow" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            How It Works
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-            One unified workflow from cold search to signed client
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+              How It Works
+            </span>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+              One unified workflow from cold search to signed client
+            </h2>
+          </div>
+
+          {/* Animated Sales Deal-Flow Track */}
+          <div className="relative flex w-full max-w-md items-center justify-between rounded-2xl border border-slate-200/90 bg-slate-50/90 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
+            <div className="pointer-events-none absolute right-8 left-8 top-1/2 h-0.5 -translate-y-1/2 bg-gradient-to-r from-indigo-200 via-violet-300 to-emerald-300 dark:from-indigo-500/30 dark:via-violet-500/30 dark:to-emerald-500/40">
+              <span className="funnel-packet absolute -top-[5px] h-3 w-3.5 rounded-full bg-gradient-to-r from-indigo-500 via-pink-500 to-emerald-400 shadow-[0_0_12px_rgba(99,102,241,0.9)]" />
+              <span className="funnel-packet absolute -top-[5px] h-3 w-3.5 rounded-full bg-gradient-to-r from-indigo-500 via-pink-500 to-emerald-400 shadow-[0_0_12px_rgba(236,72,153,0.8)] [animation-delay:-1.8s]" />
+            </div>
+            {[
+              { label: "Discover", tone: "border-indigo-300 bg-white text-indigo-700 dark:border-indigo-500/40 dark:bg-zinc-950 dark:text-indigo-300" },
+              { label: "Audit", tone: "border-amber-300 bg-white text-amber-700 dark:border-amber-500/40 dark:bg-zinc-950 dark:text-amber-300" },
+              { label: "Pitch", tone: "border-pink-300 bg-white text-pink-700 dark:border-pink-500/40 dark:bg-zinc-950 dark:text-pink-300" },
+              { label: "Deal Won", tone: "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300" },
+            ].map((node) => (
+              <span
+                key={node.label}
+                className={`relative z-10 rounded-full border px-2.5 py-1 text-[10px] font-extrabold shadow-sm ${node.tone}`}
+              >
+                {node.label}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
@@ -442,7 +436,7 @@ export default function LandingPage({
             })}
           </div>
 
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
+          <div key={activeFlow} className="animate-tab rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-indigo-600 shadow-sm dark:bg-zinc-800 dark:text-indigo-300">
               Stage {flowSteps[activeFlow].step} Preview
             </span>
@@ -468,8 +462,10 @@ export default function LandingPage({
       </section>
 
       {/* Bento Capabilities */}
-      <section id="features" className="border-y border-slate-200/70 bg-slate-50/60 py-20 dark:border-zinc-800 dark:bg-zinc-950/60">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="features" className="relative overflow-hidden border-y border-slate-200/70 bg-slate-50/60 py-20 dark:border-zinc-800 dark:bg-zinc-950/60">
+        <div className="landing-moving-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_85%)]" />
+        <div className="orb-drift pointer-events-none absolute -top-20 right-[12%] h-64 w-64 rounded-full bg-indigo-400/15 blur-3xl dark:bg-indigo-500/15" />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
               Capabilities
@@ -480,8 +476,10 @@ export default function LandingPage({
           </div>
 
           <div className="mt-10 grid gap-5 md:grid-cols-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-3 dark:border-zinc-800 dark:bg-zinc-900">
-              <Share2 className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+            <div className="spotlight-card rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 md:col-span-3 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="animate-bob inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
+                <Share2 className="h-5 w-5" />
+              </div>
               <h3 className="mt-4 text-lg font-extrabold text-slate-950 dark:text-white">
                 Shareable Branded 1-Page Audit Links
               </h3>
@@ -491,8 +489,10 @@ export default function LandingPage({
               </p>
             </div>
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-3 dark:border-zinc-800 dark:bg-zinc-900">
-              <ShieldCheck className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+            <div className="spotlight-card rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 md:col-span-3 dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="animate-bob [animation-delay:-1.4s] inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
               <h3 className="mt-4 text-lg font-extrabold text-slate-950 dark:text-white">
                 Zero-Hallucination AI Openers
               </h3>
@@ -518,12 +518,22 @@ export default function LandingPage({
                 title: "Done-For-You Ads Add-On",
                 desc: "Generate instant ad angles or book fixed-scope Strategy & Paid Ads Campaign Packs for your agency.",
               },
-            ].map(({ icon: Icon, title, desc }) => (
+            ].map(({ icon: Icon, title, desc }, idx) => (
               <div
                 key={title}
-                className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:col-span-2 dark:border-zinc-800 dark:bg-zinc-900"
+                onMouseMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+                }}
+                className="spotlight-card rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md md:col-span-2 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-500/40"
               >
-                <Icon className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                <div
+                  className="animate-bob inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400"
+                  style={{ animationDelay: `${idx * -0.9}s` }}
+                >
+                  <Icon className="h-4.5 w-4.5" />
+                </div>
                 <h3 className="mt-3 text-base font-extrabold text-slate-950 dark:text-white">{title}</h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">{desc}</p>
               </div>
@@ -532,100 +542,435 @@ export default function LandingPage({
         </div>
       </section>
 
-      {/* Pricing & Ads Add-on */}
-      <section id="pricing" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            Transparent Pricing
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
-            Predictable server plans. Optional campaign packs.
-          </h2>
-        </div>
+      {/* Marketing + Sales Flywheel Animation Section */}
+      <MarketingSalesEngine onStart={() => (account ? onOpenDashboard?.() : onNavigateAuth("register"))} />
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {PLANS.map((p) => (
-            <div
-              key={p.name}
-              className={`flex flex-col justify-between rounded-3xl border p-6 ${
-                p.featured
-                  ? "border-indigo-500 bg-white ring-2 ring-indigo-500/15 shadow-xl dark:border-indigo-400 dark:bg-zinc-900"
-                  : "border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span className="text-base font-extrabold text-slate-950 dark:text-white">{p.name}</span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${
-                      p.featured
-                        ? "bg-indigo-600 text-white"
-                        : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300"
-                    }`}
-                  >
-                    {p.badge}
+      {/* Interactive Agency ROI & Time-Saved Simulator */}
+      <section className="border-b border-slate-200/70 bg-gradient-to-b from-white to-slate-50/70 py-16 dark:border-zinc-800/80 dark:from-[#070a12] dark:to-[#0a0f1d]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-8 rounded-3xl border border-indigo-200/70 bg-white p-6 shadow-xl shadow-indigo-950/5 sm:p-9 lg:grid-cols-[1.1fr_1fr] lg:items-center dark:border-indigo-500/25 dark:bg-[#0c111e]">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                <TrendingUp className="h-3.5 w-3.5" /> Interactive Pipeline ROI Simulator
+              </span>
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+                See how fast War-Room pays for itself
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
+                Slide your monthly outreach volume and average client retainer to estimate manual hours saved and pipeline potential.
+              </p>
+
+              <div className="mt-6 space-y-5">
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between text-xs font-bold">
+                    <span className="text-slate-700 dark:text-zinc-300">Prospects audited &amp; pitched / month</span>
+                    <span className="tabular-nums text-indigo-600 dark:text-indigo-400">{roiLeads} leads</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={50}
+                    max={1000}
+                    step={25}
+                    value={roiLeads}
+                    onChange={(e) => setRoiLeads(Number(e.target.value))}
+                    className="h-2 w-full cursor-pointer accent-indigo-600"
+                  />
+                </div>
+
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between text-xs font-bold">
+                    <span className="text-slate-700 dark:text-zinc-300">Average client deal / retainer value</span>
+                    <span className="tabular-nums text-indigo-600 dark:text-indigo-400">${roiRetainer.toLocaleString()}</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={300}
+                    max={3000}
+                    step={100}
+                    value={roiRetainer}
+                    onChange={(e) => setRoiRetainer(Number(e.target.value))}
+                    className="h-2 w-full cursor-pointer accent-indigo-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Manual Time Saved</div>
+                <div className="tabular-nums mt-1.5 text-3xl font-extrabold text-slate-950 dark:text-white">
+                  {roiHoursSaved} hrs
+                </div>
+                <div className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">vs. manual Maps + site checks</div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/70">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Est. Deals (2% Close)</div>
+                <div className="tabular-nums mt-1.5 text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                  +{roiDeals} clients
+                </div>
+                <div className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">from targeted warm pitches</div>
+              </div>
+
+              <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-5 text-white shadow-lg shadow-indigo-600/20 sm:col-span-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-100">
+                    Projected Monthly Pipeline Added
+                  </span>
+                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold">
+                    {Math.round(roiRevenue / 79)}x Growth Pro ROI
                   </span>
                 </div>
-                <div className="mt-4 flex items-baseline gap-1">
-                  <span className="text-4xl font-extrabold text-slate-950 dark:text-white">{p.price}</span>
-                  <span className="text-xs font-semibold text-slate-500">/ month</span>
+                <div className="tabular-nums mt-2 text-4xl font-extrabold tracking-tight">
+                  ${roiRevenue.toLocaleString()}<span className="text-base font-semibold text-indigo-100">/mo</span>
                 </div>
-                <p className="mt-2 text-xs text-slate-600 dark:text-zinc-400">{p.desc}</p>
-                <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-4 dark:border-zinc-800">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-xs text-slate-700 dark:text-zinc-300">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing & Ads Add-on */}
+      <section id="pricing" className="relative overflow-hidden mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="orb-drift pointer-events-none absolute top-12 left-[6%] h-64 w-64 rounded-full bg-indigo-400/10 blur-3xl dark:bg-indigo-500/15" />
+        <div className="orb-drift pointer-events-none absolute right-[8%] bottom-24 h-64 w-64 rounded-full bg-pink-400/10 blur-3xl [animation-delay:-4s] dark:bg-pink-500/12" />
+
+        <div className="relative z-10 mx-auto max-w-3xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/80 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            Transparent Pricing
+          </span>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+            Predictable server plans. Optional campaign packs.
+          </h2>
+          <p className="mt-2.5 text-sm text-slate-600 dark:text-zinc-400">
+            Start with the credit volume you need today, or pair your workspace with done-for-you ad packs.
+          </p>
+
+          {/* Controls Bar: Billing Cycle + Currency Switcher + Volume Matcher */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs font-bold dark:border-zinc-800 dark:bg-zinc-900">
               <button
                 type="button"
-                onClick={() => (account ? onOpenDashboard?.() : onNavigateAuth("register"))}
-                className={`mt-6 w-full rounded-xl py-2.5 text-xs font-extrabold transition ${
-                  p.featured
-                    ? "sales-cta text-white shadow-sm"
-                    : "bg-slate-950 text-white hover:bg-indigo-600 dark:bg-zinc-800"
+                onClick={() => setBilling("monthly")}
+                className={`rounded-full px-4 py-1.5 transition ${
+                  billing === "monthly"
+                    ? "bg-white text-slate-950 shadow-sm dark:bg-zinc-800 dark:text-white"
+                    : "text-slate-500 hover:text-slate-900 dark:text-zinc-400"
                 }`}
               >
-                {account ? "Manage in War-Room →" : "Start with " + p.name}
+                Monthly
+              </button>
+              <button
+                type="button"
+                onClick={() => setBilling("annual")}
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 transition ${
+                  billing === "annual"
+                    ? "bg-white text-slate-950 shadow-sm dark:bg-zinc-800 dark:text-white"
+                    : "text-slate-500 hover:text-slate-900 dark:text-zinc-400"
+                }`}
+              >
+                Annual
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                  Save 20%
+                </span>
               </button>
             </div>
-          ))}
+
+            <div className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-1 text-xs font-bold dark:border-zinc-800 dark:bg-zinc-900">
+              {[
+                { id: "USD", label: "$ USD" },
+                { id: "INR", label: "₹ INR" },
+              ].map((cur) => (
+                <button
+                  key={cur.id}
+                  type="button"
+                  onClick={() => setCurrency(cur.id)}
+                  className={`rounded-full px-3.5 py-1.5 transition ${
+                    currency === cur.id
+                      ? "bg-indigo-600 text-white shadow-sm"
+                      : "text-slate-500 hover:text-slate-900 dark:text-zinc-400"
+                  }`}
+                >
+                  {cur.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Interactive Monthly Volume Recommender */}
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-slate-200/90 bg-slate-50/80 px-4 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-900/80">
+            <span className="font-semibold text-slate-500 dark:text-zinc-400">Your monthly volume:</span>
+            {[
+              { vol: 250, label: "Up to 250 leads" },
+              { vol: 1200, label: "Up to 1,200 leads" },
+              { vol: 5000, label: "5,000+ leads" },
+            ].map((opt) => (
+              <button
+                key={opt.vol}
+                type="button"
+                onClick={() => setPlanVolume(opt.vol)}
+                className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
+                  planVolume === opt.vol
+                    ? "bg-slate-950 text-white shadow-sm dark:bg-white dark:text-slate-950"
+                    : "text-slate-600 hover:bg-white hover:text-slate-950 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Optional Ads Add-on Module */}
-        <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/70">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        {/* Modern 3-Tier Ticket Plan Cards */}
+        <div className="relative z-10 mt-10 grid gap-6 lg:grid-cols-3">
+          {PLANS.map((p) => {
+            const PlanIcon = p.icon;
+            const isPopular = Boolean(p.featured);
+            const isRecommended = p.id === recommendedPlanId;
+            const monthlyPrice = billing === "annual" ? Math.round(p.priceMonthly * 0.8) : p.priceMonthly;
+            const perLeadUsd = (monthlyPrice / p.credits).toFixed(2);
+
+            return (
+              <div
+                key={p.id}
+                onMouseMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+                }}
+                className={`spotlight-card group relative flex flex-col justify-between overflow-hidden rounded-[28px] border transition-all duration-300 hover:-translate-y-1.5 ${
+                  isPopular
+                    ? "border-indigo-500/80 bg-gradient-to-br from-[#0e1329] via-[#1c184c] to-[#34135a] text-white shadow-2xl shadow-indigo-950/25 ring-2 ring-indigo-500/30"
+                    : isRecommended
+                      ? "border-indigo-500 bg-white shadow-xl ring-2 ring-indigo-500/20 dark:border-indigo-400 dark:bg-zinc-900"
+                      : "border-slate-200/90 bg-white shadow-sm hover:border-indigo-300 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-indigo-500/40"
+                }`}
+              >
+                <div
+                  className={`h-1.5 w-full ${
+                    isPopular
+                      ? "top-flow-bar"
+                      : p.id === "agency"
+                        ? "bg-gradient-to-r from-violet-500 to-amber-400"
+                        : "bg-gradient-to-r from-sky-400 to-indigo-500"
+                  }`}
+                />
+
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`animate-bob flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${
+                            isPopular
+                              ? "bg-white/15 text-amber-300 backdrop-blur-sm"
+                              : p.id === "agency"
+                                ? "bg-violet-600 text-white shadow-sm"
+                                : "bg-indigo-600 text-white shadow-sm"
+                          }`}
+                        >
+                          <PlanIcon className="h-4.5 w-4.5" />
+                        </span>
+                        <div>
+                          <div className={`text-base font-extrabold ${isPopular ? "text-white" : "text-slate-950 dark:text-white"}`}>
+                            {p.name}
+                          </div>
+                          <div className={`text-[11px] font-semibold ${isPopular ? "text-indigo-200/80" : "text-slate-500 dark:text-zinc-400"}`}>
+                            {p.credits.toLocaleString()} credits · {p.seats}
+                          </div>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${
+                          isRecommended
+                            ? "bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 shadow-sm"
+                            : isPopular
+                              ? "bg-white/15 text-white"
+                              : "bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300"
+                        }`}
+                      >
+                        {isRecommended ? "Best Match" : p.badge}
+                      </span>
+                    </div>
+
+                    <div className="mt-6 flex items-baseline justify-between gap-2">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className={`tabular-nums text-4xl font-extrabold tracking-tight ${isPopular ? "text-white" : "text-slate-950 dark:text-white"}`}>
+                          {formatPrice(monthlyPrice)}
+                        </span>
+                        <span className={`text-xs font-semibold ${isPopular ? "text-indigo-200/75" : "text-slate-500"}`}>
+                          / month
+                        </span>
+                      </div>
+                      <span
+                        className={`tabular-nums rounded-lg px-2 py-0.5 text-[10px] font-bold ${
+                          isPopular
+                            ? "bg-white/10 text-emerald-300"
+                            : "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                        }`}
+                      >
+                        ~${perLeadUsd}/lead
+                      </span>
+                    </div>
+
+                    {billing === "annual" && (
+                      <div className={`mt-1 text-[11px] font-semibold ${isPopular ? "text-emerald-300" : "text-emerald-600 dark:text-emerald-400"}`}>
+                        Billed annually · save {formatPrice((p.priceMonthly - monthlyPrice) * 12)}/yr
+                      </div>
+                    )}
+
+                    <p className={`mt-3 text-xs leading-relaxed ${isPopular ? "text-indigo-100/85" : "text-slate-600 dark:text-zinc-400"}`}>
+                      {p.desc}
+                    </p>
+
+                    <ul className={`mt-5 space-y-2.5 border-t pt-5 ${isPopular ? "border-white/15" : "border-slate-100 dark:border-zinc-800"}`}>
+                      {p.features.map((f) => (
+                        <li
+                          key={f}
+                          className={`flex items-start gap-2.5 text-xs ${isPopular ? "text-indigo-50" : "text-slate-700 dark:text-zinc-300"}`}
+                        >
+                          <span
+                            className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                              isPopular
+                                ? "bg-emerald-400/20 text-emerald-300"
+                                : "bg-emerald-100 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400"
+                            }`}
+                          >
+                            <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                          </span>
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => (account ? onOpenDashboard?.() : onNavigateAuth("register"))}
+                    className={`mt-7 inline-flex w-full items-center justify-center gap-1.5 rounded-xl py-3 text-xs font-extrabold transition ${
+                      isPopular
+                        ? "bg-white text-slate-950 shadow-lg hover:-translate-y-0.5 hover:bg-indigo-50"
+                        : "sales-cta text-white shadow-sm"
+                    }`}
+                  >
+                    {account ? "Manage in War-Room" : "Start with " + p.name}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Expandable Compare Matrix */}
+        <div className="relative z-10 mt-6 text-center">
+          <button
+            type="button"
+            onClick={() => setShowCompare((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-bold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:text-indigo-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+          >
+            <span>{showCompare ? "Hide Plan Comparison" : "Compare All Plan Features"}</span>
+            <ChevronDown className={`h-3.5 w-3.5 transition ${showCompare ? "rotate-180" : ""}`} />
+          </button>
+
+          {showCompare && (
+            <div className="animate-tab mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white text-left shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+              <table className="w-full min-w-[560px] text-xs">
+                <thead className="border-b border-slate-200 bg-slate-50/90 text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:border-zinc-800 dark:bg-zinc-950">
+                  <tr>
+                    <th className="px-5 py-3">Feature</th>
+                    <th className="px-5 py-3">Starter</th>
+                    <th className="px-5 py-3 text-indigo-600 dark:text-indigo-400">Growth Pro</th>
+                    <th className="px-5 py-3">Agency Scale</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
+                  {[
+                    ["Monthly Discovery Credits", "250", "1,200", "5,000"],
+                    ["Team Seats", "2 seats", "5 seats", "20 seats"],
+                    ["Branded 1-Page Audit Links", "Included", "Included", "Included"],
+                    ["Gemini AI Query & Tone Planner", "Standard", "Custom Tone", "Priority + Custom"],
+                    ["Slack / Discord / CRM Webhooks", "—", "Real-time", "Real-time"],
+                  ].map(([feat, s, g, a]) => (
+                    <tr key={feat} className="text-slate-700 dark:text-zinc-300">
+                      <td className="px-5 py-3 font-semibold text-slate-900 dark:text-white">{feat}</td>
+                      <td className="tabular-nums px-5 py-3">{s}</td>
+                      <td className="tabular-nums px-5 py-3 font-bold text-indigo-600 dark:text-indigo-400">{g}</td>
+                      <td className="tabular-nums px-5 py-3">{a}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        {/* Upgraded Marketing & Ads Add-On Module */}
+        <div className="relative z-10 mt-10 overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-50/90 p-6 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-[#0b101d]">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
+                <Megaphone className="animate-bob h-3 w-3" />
                 Optional Marketing &amp; Ads Add-Ons
               </span>
-              <h3 className="mt-1 text-xl font-extrabold text-slate-950 dark:text-white">
+              <h3 className="mt-2 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">
                 Need strategy, ad creatives, or full campaign setup?
               </h3>
             </div>
             <button
               type="button"
               onClick={() => (account ? onOpenDashboard?.() : onNavigateAuth("register"))}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-extrabold text-slate-900 shadow-sm hover:border-indigo-300 dark:border-zinc-700 dark:bg-zinc-950 dark:text-white"
+              className="sales-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold text-white shadow-sm"
             >
-              Preview AI Blueprint Free →
+              Preview AI Blueprint Free
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+
+          <div className="grid gap-5 md:grid-cols-3">
             {ADDONS.map((a) => (
               <div
                 key={a.name}
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950"
+                onMouseMove={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+                }}
+                className={`spotlight-card flex flex-col justify-between rounded-2xl border p-5 transition duration-200 hover:-translate-y-1 ${
+                  a.featured
+                    ? "border-indigo-400 bg-white shadow-lg ring-1 ring-indigo-500/20 dark:border-indigo-500/60 dark:bg-zinc-900"
+                    : "border-slate-200 bg-white shadow-sm hover:border-indigo-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-950"
+                }`}
               >
-                <div className="text-sm font-extrabold text-slate-950 dark:text-white">{a.name}</div>
-                <div className="mt-1 flex items-baseline gap-1">
-                  <span className="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">{a.price}</span>
-                  <span className="text-xs font-semibold text-slate-500">{a.unit}</span>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                      {a.badge}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400">
+                      <Clock className="h-3 w-3" /> {a.turnaround}
+                    </span>
+                  </div>
+                  <div className="mt-3 text-sm font-extrabold text-slate-950 dark:text-white">{a.name}</div>
+                  <div className="mt-1.5 flex items-baseline gap-1">
+                    <span className="tabular-nums text-2xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                      {formatPrice(a.priceUsd)}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">{a.unit}</span>
+                  </div>
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">{a.desc}</p>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">{a.desc}</p>
+
+                <button
+                  type="button"
+                  onClick={() => (account ? onOpenDashboard?.() : onNavigateAuth("register"))}
+                  className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 py-2 text-xs font-bold text-slate-800 transition hover:border-indigo-400 hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+                >
+                  Book or Preview Pack
+                  <ArrowRight className="h-3 w-3" />
+                </button>
               </div>
             ))}
           </div>
@@ -654,7 +999,7 @@ export default function LandingPage({
                   <ChevronDown className={`h-4 w-4 shrink-0 transition ${isOpen ? "rotate-180" : ""}`} />
                 </button>
                 {isOpen && (
-                  <p className="border-t border-slate-100 px-5 py-3.5 text-xs leading-relaxed text-slate-600 dark:border-zinc-800 dark:text-zinc-400">
+                  <p className="animate-tab border-t border-slate-100 px-5 py-3.5 text-xs leading-relaxed text-slate-600 dark:border-zinc-800 dark:text-zinc-400">
                     {item.a}
                   </p>
                 )}
@@ -664,189 +1009,186 @@ export default function LandingPage({
         </div>
       </section>
 
-      {/* Full SaaS Footer */}
-      <footer className="border-t border-slate-200/80 bg-slate-50 dark:border-zinc-800 dark:bg-[#05070e]">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-            {/* Brand & CTA */}
-            <div className="lg:col-span-5">
-              <BrandLogo size="small" />
-              <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
-                AI client-acquisition War-Room for agencies, web studios, and freelancers. Discover local businesses,
-                audit live websites for conversion leaks, send branded 1-page reports, and close deals faster.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                {account ? (
-                  <button
-                    type="button"
-                    onClick={onOpenDashboard}
-                    className="sales-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm"
-                  >
-                    Open War-Room
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => onNavigateAuth("register")}
-                    className="sales-cta inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm"
-                  >
-                    Start Free
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                )}
-                <a
-                  href="#pricing"
-                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-white"
-                >
-                  View Plans
-                </a>
+      {/* Modernized Animated SaaS Footer */}
+      <footer className="relative overflow-hidden border-t border-slate-200/80 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:border-zinc-800/80 dark:from-[#070a12] dark:via-[#090e1c] dark:to-[#05070e]">
+        <div className="top-flow-bar relative z-10 h-0.5 w-full" />
+        <div className="landing-moving-grid pointer-events-none absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_bottom,black_25%,transparent_82%)]" />
+        <div className="orb-drift pointer-events-none absolute -bottom-24 left-[8%] h-64 w-64 rounded-full bg-indigo-400/15 blur-3xl dark:bg-indigo-500/15" />
+        <div className="orb-drift pointer-events-none absolute -bottom-20 right-[10%] h-64 w-64 rounded-full bg-violet-400/15 blur-3xl [animation-delay:-4s] dark:bg-violet-500/12" />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 lg:px-8">
+          {/* Sleek Footer Top CTA Strip */}
+          <div className="mb-12 flex flex-col items-start justify-between gap-5 rounded-3xl border border-indigo-200/70 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 p-6 text-white shadow-xl shadow-indigo-950/15 sm:flex-row sm:items-center sm:p-8">
+            <div className="max-w-xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-50 backdrop-blur-sm">
+                <span className="radar-ping h-2 w-2 rounded-full bg-emerald-300" />
+                Live Prospecting &amp; Audits
               </div>
+              <h2 className="mt-3 text-xl font-extrabold tracking-tight sm:text-2xl">
+                Ready to fill your pipeline with high-intent local clients?
+              </h2>
             </div>
-
-            {/* Product */}
-            <div className="lg:col-span-2">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
-                Product
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
-                <li>
-                  <a href="#workflow" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
-                    How It Works
-                  </a>
-                </li>
-                <li>
-                  <a href="#features" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
-                    Capabilities
-                  </a>
-                </li>
-                <li>
-                  <a href="#pricing" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
-                    Pricing &amp; Ads Packs
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="transition hover:text-indigo-600 dark:hover:text-indigo-400">
-                    FAQ
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            {/* Workspace */}
-            <div className="lg:col-span-2">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
-                Workspace
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => (account ? onNavigateWorkspace?.("finder") : onNavigateAuth("register"))}
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    Lead Radar
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => (account ? onNavigateWorkspace?.("pipeline") : onNavigateAuth("register"))}
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    Deal Pipeline
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => (account ? onNavigateWorkspace?.("growth") : onNavigateAuth("register"))}
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    Growth &amp; Ads Studio
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => (account ? onOpenDashboard?.() : onNavigateAuth("login"))}
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    {account ? "Dashboard" : "Sign In"}
-                  </button>
-                </li>
-              </ul>
-            </div>
-
-            {/* Legal & Support */}
-            <div className="lg:col-span-3">
-              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
-                Legal &amp; Support
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
-                <li>
-                  <a
-                    href="/terms"
-                    onClick={(e) => {
-                      if (onNavigateLegal) {
-                        e.preventDefault();
-                        onNavigateLegal("terms");
-                      }
-                    }}
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    Terms of Service
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/privacy"
-                    onClick={(e) => {
-                      if (onNavigateLegal) {
-                        e.preventDefault();
-                        onNavigateLegal("privacy");
-                      }
-                    }}
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    Privacy Policy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/refund"
-                    onClick={(e) => {
-                      if (onNavigateLegal) {
-                        e.preventDefault();
-                        onNavigateLegal("refund");
-                      }
-                    }}
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    Refund &amp; Cancellation
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="mailto:support@salessaathi.com"
-                    className="transition hover:text-indigo-600 dark:hover:text-indigo-400"
-                  >
-                    support@salessaathi.com
-                  </a>
-                </li>
-              </ul>
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              {account ? (
+                <button
+                  type="button"
+                  onClick={onOpenDashboard}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
+                >
+                  Open War-Room
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onNavigateAuth("register")}
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-md transition hover:-translate-y-0.5 hover:bg-indigo-50"
+                >
+                  Start Hunting Free
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              )}
+              <a
+                href="#pricing"
+                className="rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+              >
+                Compare Plans
+              </a>
             </div>
           </div>
 
+          {/* Footer Columns */}
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <BrandLogo size="small" />
+              <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
+                Discover local businesses, audit live websites for conversion leaks, share branded 1-page prospect
+                reports, and manage your deal pipeline in one unified workspace.
+              </p>
+            </div>
+
+            <div className="lg:col-span-2">
+              <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                Product
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
+                {[
+                  ["#workflow", "How It Works"],
+                  ["#features", "Capabilities"],
+                  ["#pricing", "Pricing & Ads Packs"],
+                  ["#faq", "FAQ"],
+                ].map(([href, label]) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      className="group inline-flex items-center gap-1 transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                    >
+                      <span>{label}</span>
+                      <ArrowRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="lg:col-span-2">
+              <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">
+                Workspace
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs font-medium text-slate-600 dark:text-zinc-400">
+                {[
+                  { label: "Lead Radar", action: () => (account ? onOpenDashboard?.() : onNavigateAuth("register")) },
+                  { label: "Deal Pipeline", action: () => (account ? onOpenDashboard?.() : onNavigateAuth("register")) },
+                  { label: "Growth & Ads", action: () => (account ? onOpenDashboard?.() : onNavigateAuth("register")) },
+                  { label: account ? "Open War-Room" : "Sign In", action: () => (account ? onOpenDashboard?.() : onNavigateAuth("login")) },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <button
+                      type="button"
+                      onClick={item.action}
+                      className="group inline-flex items-center gap-1 transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight className="h-3 w-3 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Animated Live Marketing & Sales Pulse Card */}
+            <div className="lg:col-span-4">
+              <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/90">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    <Megaphone className="animate-bob h-3.5 w-3.5 text-pink-500" />
+                    Marketing &amp; Sales Pulse
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                    <span className="radar-ping h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    Closing Flow
+                  </span>
+                </div>
+
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {[
+                    { label: "Meta Ads", dot: "bg-sky-500" },
+                    { label: "Google Search", dot: "bg-indigo-500" },
+                    { label: "WhatsApp", dot: "bg-emerald-500" },
+                  ].map((ch) => (
+                    <span
+                      key={ch.label}
+                      className="inline-flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300"
+                    >
+                      <span className={`h-1.5 w-1.5 rounded-full ${ch.dot}`} />
+                      {ch.label}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-3 flex h-10 items-end gap-1.5 px-0.5" aria-hidden="true">
+                  {[36, 52, 46, 68, 60, 82, 74, 94, 86, 100].map((h, i) => (
+                    <span
+                      key={i}
+                      className="revenue-bar flex-1 rounded-t-md bg-gradient-to-t from-indigo-600 via-pink-500 to-emerald-400"
+                      style={{ height: `${h}%`, animationDelay: `${i * 0.14}s` }}
+                    />
+                  ))}
+                </div>
+
+                <div className="relative mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[10px] font-bold text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
+                  <span>Ad Click</span>
+                  <span className="relative mx-2 h-0.5 flex-1 bg-slate-200 dark:bg-zinc-800">
+                    <span className="funnel-packet absolute -top-1 h-2.5 w-2.5 rounded-full bg-pink-500 shadow-[0_0_8px_rgba(236,72,153,0.9)]" />
+                  </span>
+                  <span>Site Audit</span>
+                  <span className="relative mx-2 h-0.5 flex-1 bg-slate-200 dark:bg-zinc-800">
+                    <span className="funnel-packet absolute -top-1 h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.9)] [animation-delay:-1.2s]" />
+                  </span>
+                  <span className="text-emerald-600 dark:text-emerald-400">Deal Won $</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
           <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row dark:border-zinc-800 dark:text-zinc-400">
             <p>© {new Date().getFullYear()} Sales Saathi · Sales War-Room. All rights reserved.</p>
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Live Website Audits &amp; Pipeline
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="radar-ping h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                Live Website Audits &amp; AI Outreach
               </span>
-              <span className="hidden text-slate-300 sm:inline dark:text-zinc-700">|</span>
-              <span>Built for Agencies &amp; Freelancers</span>
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-700 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:text-indigo-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+              >
+                Back to top ↑
+              </a>
             </div>
           </div>
         </div>

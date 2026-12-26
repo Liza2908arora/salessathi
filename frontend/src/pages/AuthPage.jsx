@@ -118,8 +118,8 @@ export default function AuthPage({ mode, onSwitchMode, onBackHome, onSuccess, th
       >
         <div className="order-2 lg:order-1">
           <div className="relative isolate space-y-6 overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/80 to-sky-50/80 p-6 shadow-xl shadow-indigo-950/5 sm:p-8 dark:border-zinc-800 dark:from-zinc-900 dark:via-indigo-950/70 dark:to-zinc-900">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-indigo-300/30 blur-3xl dark:bg-indigo-500/15" />
-            <div className="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-sky-300/30 blur-3xl dark:bg-sky-500/10" />
+            <div className="orb-drift pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-indigo-300/30 blur-3xl dark:bg-indigo-500/15" />
+            <div className="orb-drift pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-sky-300/30 blur-3xl [animation-delay:-4.5s] dark:bg-sky-500/10" />
             <div className="relative z-10 space-y-6">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-gradient-to-r from-orange-50 to-pink-50 px-3 py-1 text-xs font-extrabold text-orange-700 shadow-sm dark:border-orange-500/30 dark:from-orange-500/15 dark:to-pink-500/15 dark:text-orange-300">
                 <Sparkles className="h-3.5 w-3.5 text-orange-500" />
@@ -128,7 +128,7 @@ export default function AuthPage({ mode, onSwitchMode, onBackHome, onSuccess, th
               <div>
                 <h1 className="max-w-xl text-4xl font-extrabold tracking-tight text-slate-900 sm:text-[44px] sm:leading-[1.08] dark:text-white">
                   Turn cold local businesses into{" "}
-                  <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 bg-clip-text text-transparent">
+                  <span className="gradient-text-flow bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 bg-clip-text text-transparent">
                     booked, paying clients.
                   </span>
                 </h1>
@@ -175,8 +175,32 @@ export default function AuthPage({ mode, onSwitchMode, onBackHome, onSuccess, th
         </div>
 
         <div
-          className="animate-enter order-1 rounded-3xl border border-slate-200 border-t-4 border-t-indigo-600 bg-white p-5 shadow-2xl shadow-indigo-950/10 sm:p-7 lg:order-2 dark:border-zinc-800 dark:border-t-indigo-500 dark:bg-zinc-900 dark:shadow-black/40"
+          className="animate-enter order-1 rounded-3xl border border-slate-200 border-t-4 border-t-indigo-600 bg-white p-5 shadow-2xl shadow-indigo-950/10 sm:p-7 lg:order-2 dark:border-zinc-800 dark:border-t-indigo-500 dark:bg-[#0c111e] dark:shadow-black/40"
         >
+          <div className="mb-5 grid grid-cols-2 rounded-xl border border-slate-200/80 bg-slate-50/90 p-1 text-xs font-bold dark:border-zinc-800 dark:bg-zinc-900">
+            <button
+              type="button"
+              onClick={() => switchAuthMode("login")}
+              className={`rounded-lg py-2 transition ${
+                !isReg
+                  ? "bg-white text-slate-950 shadow-sm dark:bg-zinc-800 dark:text-white"
+                  : "text-slate-500 hover:text-slate-800 dark:text-zinc-400"
+              }`}
+            >
+              Sign in
+            </button>
+            <button
+              type="button"
+              onClick={() => switchAuthMode("register")}
+              className={`rounded-lg py-2 transition ${
+                isReg
+                  ? "bg-white text-slate-950 shadow-sm dark:bg-zinc-800 dark:text-white"
+                  : "text-slate-500 hover:text-slate-800 dark:text-zinc-400"
+              }`}
+            >
+              Create account
+            </button>
+          </div>
           {error && (
             <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700 dark:border-red-500/30 dark:bg-red-950/60 dark:text-red-300">
               {error}
@@ -388,7 +412,7 @@ export default function AuthPage({ mode, onSwitchMode, onBackHome, onSuccess, th
       </main>
 
       <footer className="relative z-10 text-center text-xs text-slate-400 dark:text-zinc-500">
-        Runs locally on your machine · Backed by PostgreSQL &amp; FastAPI
+        Sales Saathi · AI Client Acquisition &amp; Branded Website Audit Platform
       </footer>
     </div>
   );

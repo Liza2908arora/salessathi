@@ -500,11 +500,13 @@ export default function GrowthPage({
                     {subscription.credits_used.toLocaleString()} / {subscription.credits_limit.toLocaleString()} ({subscription.usage_percent}%)
                   </span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-zinc-800">
+                <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-zinc-800">
                   <div
-                    className={`h-full rounded-full transition-all duration-500 ${creditBarColor}`}
+                    className={`relative h-full overflow-hidden rounded-full transition-all duration-500 ${creditBarColor}`}
                     style={{ width: `${Math.max(3, subscription.usage_percent)}%` }}
-                  />
+                  >
+                    <span className="progress-shimmer absolute inset-0" />
+                  </div>
                 </div>
               </div>
 
@@ -1075,6 +1077,18 @@ export default function GrowthPage({
               <p className="text-xs text-slate-500 dark:text-zinc-400">
                 Test how a tailored ad &amp; outreach campaign looks for your niche before ordering a full launch pack.
               </p>
+            </div>
+            <div className="relative flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-slate-50 px-3.5 py-2 text-[11px] font-bold dark:border-zinc-800 dark:bg-zinc-950">
+              <Megaphone className="animate-bob h-3.5 w-3.5 text-pink-500" />
+              <span className="text-slate-700 dark:text-zinc-300">Ads</span>
+              <span className="relative h-0.5 w-10 bg-slate-200 dark:bg-zinc-800">
+                <span className="funnel-packet absolute -top-1 h-2.5 w-2.5 rounded-full bg-pink-500" />
+              </span>
+              <span className="text-slate-700 dark:text-zinc-300">Audit</span>
+              <span className="relative h-0.5 w-10 bg-slate-200 dark:bg-zinc-800">
+                <span className="funnel-packet absolute -top-1 h-2.5 w-2.5 rounded-full bg-emerald-500 [animation-delay:-1.4s]" />
+              </span>
+              <span className="text-emerald-600 dark:text-emerald-400">Sales Calls</span>
             </div>
           </div>
 

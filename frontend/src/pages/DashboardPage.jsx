@@ -64,13 +64,16 @@ function AnimatedKpi({ label, hint, value, icon: Icon, delay, onClick, suffix = 
           {label}
           <ArrowUpRight className="h-3 w-3 opacity-0 transition group-hover:opacity-100" />
         </div>
-        <div className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <div className="tabular-nums mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {count}
           {suffix}
         </div>
         {hint && <div className="mt-0.5 truncate text-[11px] font-medium text-slate-400 dark:text-slate-500">{hint}</div>}
       </div>
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition group-hover:scale-105 ${iconTone}`}>
+      <span
+        style={{ animationDelay: `${delay * 1.5}ms` }}
+        className={`animate-bob flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition group-hover:scale-105 ${iconTone}`}
+      >
         <Icon className="h-5 w-5" />
       </span>
     </button>
@@ -93,15 +96,26 @@ function AgencyGrowthCard({ growth, onOpenGrowth }) {
   const ordersCount = growth?.orders?.length ?? 0;
 
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-indigo-300 hover:shadow-md dark:border-slate-800/80 dark:bg-slate-900/90 dark:hover:border-indigo-500/40">
+    <div className="surface-card surface-card-hover flex flex-col justify-between p-5">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
-            <Flame className="h-3 w-3 text-orange-500" /> Growth Add-On
+            <Flame className="animate-bob h-3 w-3 text-orange-500" /> Growth Add-On
           </span>
-          <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
-            {sub ? `${sub.credits_remaining} credits left` : "Starter Plan"}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-3.5 items-end gap-0.5" aria-hidden="true">
+              {[45, 70, 58, 95].map((h, i) => (
+                <span
+                  key={i}
+                  className="revenue-bar w-0.5 rounded-full bg-emerald-500"
+                  style={{ height: `${h}%`, animationDelay: `${i * 0.15}s` }}
+                />
+              ))}
+            </span>
+            <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+              {sub ? `${sub.credits_remaining} credits left` : "Starter Plan"}
+            </span>
+          </div>
         </div>
 
         <h3 className="mt-3.5 text-sm font-bold text-slate-900 dark:text-white">
@@ -315,7 +329,7 @@ export default function DashboardPage({
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                liveStatus === "live" ? "animate-pulse bg-emerald-500" : "bg-amber-500"
+                liveStatus === "live" ? "radar-ping bg-emerald-500" : "bg-amber-500"
               }`}
             />
             {liveStatus === "live" ? "Real-time Live" : liveStatus === "reconnecting" ? "Reconnecting…" : "Connecting…"}

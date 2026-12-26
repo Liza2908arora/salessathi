@@ -62,14 +62,15 @@ export default function Sidebar({
   return (
     <>
       {/* Clean 2-tier Top SaaS Header */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#090d16]/90">
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl transition-colors dark:border-zinc-800/80 dark:bg-[#090d16]/85">
+        <div className="top-flow-bar h-[2px] w-full" />
         {/* Tier 1: Brand + Clean Utility Actions */}
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={onOpenMobile}
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 lg:hidden dark:border-zinc-700 dark:text-zinc-300"
+              className="rounded-xl border border-slate-200 bg-white p-1.5 text-slate-600 transition hover:bg-slate-50 lg:hidden dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
               aria-label="Open menu"
             >
               <Menu className="h-4 w-4" />
@@ -91,12 +92,28 @@ export default function Sidebar({
               </span>
             )}
 
+            {onOpenPalette && (
+              <button
+                type="button"
+                onClick={onOpenPalette}
+                aria-label="Open quick search palette"
+                title="Quick Jump (Ctrl+K)"
+                className="hidden items-center gap-2 rounded-xl border border-slate-200/90 bg-slate-50/80 px-2.5 py-1.5 text-xs font-medium text-slate-500 transition hover:border-indigo-300 hover:bg-white hover:text-slate-900 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-400 dark:hover:border-indigo-500/40 dark:hover:text-white"
+              >
+                <Command className="h-3.5 w-3.5 text-indigo-500" />
+                <span className="hidden md:inline">Quick Jump…</span>
+                <kbd className="rounded bg-white px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-400 shadow-sm ring-1 ring-slate-200/80 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-zinc-700">
+                  ⌘K
+                </kbd>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => onNavigate("history")}
-              className={`hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition md:inline-flex ${
+              className={`hidden items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold transition md:inline-flex ${
                 route === "history"
-                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-950"
+                  ? "bg-slate-900 text-white shadow-sm dark:bg-white dark:text-slate-950"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
               }`}
               title="Search History"
@@ -105,33 +122,47 @@ export default function Sidebar({
               History
             </button>
 
-            {onOpenPalette && (
-              <button
-                type="button"
-                onClick={onOpenPalette}
-                aria-label="Open quick search palette"
-                title="Quick Jump (Ctrl+K)"
-                className="hidden h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 sm:inline-flex dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
-              >
-                <Command className="h-3.5 w-3.5" />
-              </button>
-            )}
-
             {onToggleTheme && (
               <button
                 type="button"
                 onClick={onToggleTheme}
                 aria-label="Toggle theme"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200/90 text-slate-600 transition hover:bg-slate-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200/90 text-slate-600 transition hover:bg-slate-100 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
               >
                 {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+            )}
+
+            {subscription && (
+              <button
+                type="button"
+                onClick={() => onNavigate("growth")}
+                title={`${remaining} of ${limit} monthly credits remaining (${planName})`}
+                className="hidden items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700 md:inline-flex dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+              >
+                <svg className="h-4 w-4 -rotate-90" viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-slate-200 dark:text-zinc-700" />
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="7"
+                    fill="none"
+                    stroke={usagePct >= 85 ? "#f59e0b" : "#6366f1"}
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeDasharray={44}
+                    strokeDashoffset={44 - (Math.max(6, 100 - usagePct) / 100) * 44}
+                  />
+                </svg>
+                <span className="tabular-nums font-bold">{remaining}</span>
+                <span className="text-[10px] text-slate-400">credits</span>
               </button>
             )}
 
             <button
               type="button"
               onClick={() => onNavigate("finder")}
-              className="sales-cta hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-white shadow-sm sm:inline-flex"
+              className="sales-cta hidden items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-bold text-white shadow-sm sm:inline-flex"
             >
               <Plus className="h-3.5 w-3.5" />
               Hunt Leads
@@ -290,9 +321,9 @@ export default function Sidebar({
 
       {/* Mobile slide-over drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm" onClick={onCloseMobile} />
-          <aside className="fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between bg-white p-4 shadow-2xl dark:bg-[#0c101b]">
+        <div className="animate-backdrop fixed inset-0 z-50 lg:hidden">
+          <div className="fixed inset-0 bg-slate-950/55 backdrop-blur-sm" onClick={onCloseMobile} />
+          <aside className="animate-enter fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between border-r border-slate-200 bg-white p-4 shadow-2xl dark:border-zinc-800 dark:bg-[#0c101b]">
             <div>
               <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-zinc-800">
                 <BrandLogo size="small" />

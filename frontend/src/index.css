@@ -3,8 +3,13 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    @apply bg-[#f6f7fb] text-slate-900 antialiased dark:bg-[#070a12] dark:text-zinc-100;
+    @apply bg-[#f6f7fb] text-slate-900 antialiased selection:bg-indigo-500/20 selection:text-indigo-900 dark:bg-[#070a12] dark:text-zinc-100 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-100;
     font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 
@@ -14,12 +19,88 @@
   .font-display {
     font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  @apply rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-zinc-800/90 dark:bg-[#0c111e]/95;
+}
+
+.surface-card-hover {
+  @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-300/80 hover:shadow-lg hover:shadow-indigo-950/5 dark:hover:border-indigo-500/40 dark:hover:shadow-black/40;
+}
+
+@keyframes drawerSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tabCrossfade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer-right {
+  animation: drawerSlideRight 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop {
+  animation: backdropFade 0.18s ease-out both;
+}
+
+.animate-tab {
+  animation: tabCrossfade 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .sales-cta {
+  position: relative;
+  overflow: hidden;
   background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #ec4899 100%);
   background-size: 140% 140%;
   transition: transform 0.18s ease, box-shadow 0.2s ease, background-position 0.3s ease;
+}
+
+.sales-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.sales-cta:hover:not(:disabled)::after {
+  transform: translateX(120%) skewX(-18deg);
 }
 
 .sales-cta:hover:not(:disabled) {
@@ -29,6 +110,245 @@
 
 .sales-cta:active:not(:disabled) {
   transform: scale(0.98);
+}
+
+@keyframes gradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes orbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.gradient-text-flow {
+  background-size: 200% auto;
+  animation: gradientFlow 7s ease infinite;
+}
+
+.radar-ping {
+  position: relative;
+}
+
+.radar-ping::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: radarPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.orb-drift {
+  animation: orbDrift 9s ease-in-out infinite;
+}
+
+@keyframes radarSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes xrayBeam {
+  0%,
+  100% {
+    top: 8%;
+    opacity: 0.75;
+  }
+  50% {
+    top: 86%;
+    opacity: 1;
+  }
+}
+
+.radar-sweep {
+  animation: radarSweep 4.8s linear infinite;
+}
+
+.xray-beam {
+  animation: xrayBeam 2.8s ease-in-out infinite;
+}
+
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(99, 102, 241, 0.12),
+    transparent 70%
+  );
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes iconBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.animate-bob {
+  animation: iconBob 3.2s ease-in-out infinite;
+}
+
+.top-flow-bar {
+  background: linear-gradient(90deg, #4f46e5, #8b5cf6, #ec4899, #f97316, #4f46e5);
+  background-size: 200% 100%;
+  animation: gradientFlow 5s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+@keyframes auroraWave {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(5%, 3%, 0) scale(1.08) rotate(6deg);
+  }
+}
+
+@keyframes beamGlide {
+  0% {
+    transform: translateX(-35%) translateY(-10%) rotate(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(135%) translateY(18%) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.landing-moving-grid {
+  background-image: linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridDrift 10s linear infinite;
+}
+
+.dark .landing-moving-grid {
+  background-image: linear-gradient(to right, rgba(129, 140, 248, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(129, 140, 248, 0.09) 1px, transparent 1px);
+}
+
+.landing-aurora {
+  animation: auroraWave 14s ease-in-out infinite;
+}
+
+.landing-beam {
+  animation: beamGlide 9s ease-in-out infinite;
+}
+
+@keyframes funnelPacket {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 14px);
+    opacity: 0;
+  }
+}
+
+@keyframes revenueBarPulse {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.funnel-packet {
+  animation: funnelPacket 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.revenue-bar {
+  transform-origin: bottom;
+  animation: revenueBarPulse 1.8s ease-in-out infinite;
 }
 
 .hot-cta {
@@ -603,7 +923,27 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-enter,
+  .animate-drawer-right,
+  .animate-backdrop,
+  .animate-tab,
+  .gradient-text-flow,
+  .radar-ping::before,
+  .orb-drift,
+  .radar-sweep,
+  .xray-beam,
+  .animate-marquee,
+  .animate-bob,
+  .top-flow-bar,
+  .landing-moving-grid,
+  .landing-aurora,
+  .landing-beam,
+  .funnel-packet,
+  .revenue-bar,
+  .sales-cta::after,
   .animate-toast,
   .animate-bar-y,
   .animate-bar-x,

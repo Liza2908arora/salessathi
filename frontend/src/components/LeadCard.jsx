@@ -106,10 +106,20 @@ export default function LeadCard({
     }
   }
 
+  const scoreNum = Math.max(0, Math.min(10, Number(item.score) || 0));
+  const scoreCircumference = 2 * Math.PI * 16;
+  const scoreOffset = scoreCircumference - (scoreNum / 10) * scoreCircumference;
+  const isHot = scoreNum >= 7;
+
   return (
     <article
-      style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
-      className="animate-enter rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+      style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }}
+      className="animate-enter spotlight-card surface-card surface-card-hover p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
@@ -123,7 +133,7 @@ export default function LeadCard({
             />
           )}
           {mode === "finder" ? (
-            <span className="mt-0.5 flex h-8 min-w-8 items-center justify-center rounded-lg border border-indigo-200 bg-indigo-50 px-2 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+            <span className="tabular-nums mt-0.5 flex h-8 min-w-8 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 px-2 text-xs font-bold text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
               #{item.rank}
             </span>
           ) : (
@@ -178,17 +188,45 @@ export default function LeadCard({
           </div>
         </div>
 
-        <span
-          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-extrabold ${
-            item.score >= 7
-              ? "border-orange-200 bg-gradient-to-r from-orange-50 to-rose-50 text-orange-700 shadow-sm dark:border-orange-500/30 dark:from-orange-500/15 dark:to-rose-500/15 dark:text-orange-300"
-              : item.score >= 4
-                ? "border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300"
-                : "border-slate-200 bg-slate-50 text-slate-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-          }`}
-        >
-          {item.score >= 7 ? "Hot " : ""}Score {item.score}
-        </span>
+        <div className="flex items-center gap-2">
+          {isHot && (
+            <span className="rounded-full border border-orange-200 bg-gradient-to-r from-orange-50 to-rose-50 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-orange-700 dark:border-orange-500/30 dark:from-orange-500/15 dark:to-rose-500/15 dark:text-orange-300">
+              Hot
+            </span>
+          )}
+          <div
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center"
+            title={`${isHot ? "Hot " : ""}Score ${item.score}/10`}
+            aria-label={`${isHot ? "Hot " : ""}Score ${item.score}`}
+          >
+            <svg className="h-full w-full -rotate-90" viewBox="0 0 40 40">
+              <circle
+                cx="20"
+                cy="20"
+                r="16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                className="text-slate-100 dark:text-zinc-800"
+              />
+              <circle
+                cx="20"
+                cy="20"
+                r="16"
+                fill="none"
+                stroke={isHot ? "#f97316" : scoreNum >= 4 ? "#6366f1" : "#94a3b8"}
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeDasharray={scoreCircumference}
+                strokeDashoffset={scoreOffset}
+                className="transition-all duration-500"
+              />
+            </svg>
+            <span className="tabular-nums absolute text-xs font-extrabold text-slate-900 dark:text-white">
+              {item.score}
+            </span>
+          </div>
+        </div>
       </div>
 
       <div className="mt-4">

@@ -41,7 +41,6 @@ DIST_DIR = Path(__file__).parent / "dist"
 SPA_ROUTES = {
     "/", "/index.html", "/landing", "/login", "/register", "/onboarding", "/dashboard",
     "/finder", "/pipeline", "/growth", "/history", "/settings",
-    "/terms", "/privacy", "/refund",
 }
 
 
